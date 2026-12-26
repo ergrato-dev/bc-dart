@@ -4,6 +4,12 @@
 > factory, getter/setter validado, campo estático) y un `ItemRepository` que la gestiona
 > reutilizando `where`/`fold` de la semana 3.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Diseñar tu primera clase de dominio con los cuatro tipos de constructor que aplican (normal,

@@ -4,6 +4,12 @@
 > `OperationResult<T>` sellado, consumido con `switch` exhaustivo — y un resumen del catálogo
 > devuelto como `record`.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Integrar los cuatro conceptos de la semana en un solo flujo: una clase genérica acotada

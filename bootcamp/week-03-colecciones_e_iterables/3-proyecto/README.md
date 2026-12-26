@@ -4,6 +4,12 @@
 > `List<Map<String, String>>`, y lo procesa con `where`, `map`, `fold`, collection-if/for y
 > spread.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Modelar tu catálogo como una `List<Map<String, String>>` (sin clases todavía — eso llega en la

@@ -4,6 +4,12 @@
 > excepcional (buscar un id que no existe), y un `ItemValidator` que modela las reglas de negocio
 > como `Result<Item>` sellado — dos estrategias de error conviviendo en el mismo programa.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Integrar los cuatro conceptos de la semana: una excepción propia con contexto para un fallo
