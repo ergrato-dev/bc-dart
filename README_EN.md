@@ -15,6 +15,8 @@
 
 ---
 
+> 🚧 **Under construction: 7 of 10 weeks published.** Weeks 01 to 07 are available today; the rest are pending and their syllabus may change.
+
 ## 📋 Description
 
 Intensive **10-week (~2.5 months)** bootcamp focused on **pure Dart** — the language, with no

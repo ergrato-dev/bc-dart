@@ -15,6 +15,8 @@
 
 ---
 
+> 🚧 **En construcción: 7 de 10 semanas publicadas.** Hoy están disponibles las semanas 01 a 07; el resto está pendiente y su temario puede cambiar.
+
 ## 📋 Descripción
 
 Bootcamp intensivo de **10 semanas (~2.5 meses)** enfocado en **Dart puro** — el lenguaje, sin
