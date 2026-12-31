@@ -33,7 +33,7 @@
 | Semana | Tema | Dedicación | Estado |
 |:--:|---|---|:--:|
 | [10](week-10-paquetes_y_testing/README.md) | [Paquetes y Testing](week-10-paquetes_y_testing/README.md) | 10 h | ✅ |
-| 11 | JSON, Archivos y CLI | 10 h | ⬜ |
+| [11](week-11-json_archivos_y_cli/README.md) | [JSON, Archivos y CLI](week-11-json_archivos_y_cli/README.md) | 10 h | ✅ |
 | 12 | Proyecto Final: Arquitectura y Puente a Flutter | 10 h | ⬜ |
 
 La semana 12 dedica sus 10 horas al proyecto final.

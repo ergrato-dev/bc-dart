@@ -1,0 +1,32 @@
+<svg width="900" height="330" viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
+  <title>Resolver primero, comprobar después</title>
+  <desc>El nombre recibido se une a la carpeta base, se normaliza y se pregunta si quedó dentro; si no, se rechaza</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#8b949e"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="330" fill="#0d1117"/>
+  <text x="450" y="34" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">Resolver primero, comprobar después</text>
+  <line x1="210" y1="145" x2="248" y2="145" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="430" y1="145" x2="468" y2="145" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="650" y1="130" x2="698" y2="95" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="650" y1="160" x2="698" y2="195" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="30" y="110" width="180" height="70" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+  <text x="120" y="141" fill="#d29922" font-size="14" font-weight="700" text-anchor="middle">nombre recibido</text>
+  <text x="120" y="159" fill="#e6edf3" font-size="12" text-anchor="middle">../../etc/passwd</text>
+  <rect x="250" y="110" width="180" height="70" rx="8" fill="#161b22" stroke="#40C4FF" stroke-width="1.5"/>
+  <text x="340" y="141" fill="#40C4FF" font-size="14" font-weight="700" text-anchor="middle">join + normalize</text>
+  <text x="340" y="159" fill="#e6edf3" font-size="12" text-anchor="middle">/etc/passwd</text>
+  <rect x="470" y="110" width="180" height="70" rx="8" fill="#161b22" stroke="#40C4FF" stroke-width="1.5"/>
+  <text x="560" y="141" fill="#40C4FF" font-size="14" font-weight="700" text-anchor="middle">isWithin</text>
+  <text x="560" y="159" fill="#e6edf3" font-size="12" text-anchor="middle">¿dentro de /app/datos?</text>
+  <rect x="700" y="60" width="170" height="60" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="785" y="86" fill="#3fb950" font-size="14" font-weight="700" text-anchor="middle">sí</text>
+  <text x="785" y="104" fill="#e6edf3" font-size="12" text-anchor="middle">abrir el archivo</text>
+  <rect x="700" y="170" width="170" height="60" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+  <text x="785" y="196" fill="#f85149" font-size="14" font-weight="700" text-anchor="middle">no</text>
+  <text x="785" y="214" fill="#e6edf3" font-size="12" text-anchor="middle">UnsafePathException</text>
+  <text x="450" y="280" fill="#8b949e" font-size="12" text-anchor="middle">Quitar ".." del texto no basta: "....//" se convierte en "../"</text>
+</svg>

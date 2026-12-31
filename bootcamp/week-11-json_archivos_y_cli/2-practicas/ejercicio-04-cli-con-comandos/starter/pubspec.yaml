@@ -1,0 +1,13 @@
+name: cli_comandos
+description: Práctica de la semana 11 (Dart puro, sin Flutter)
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  args: 2.7.0
+
+dev_dependencies:
+  lints: 6.1.0
