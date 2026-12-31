@@ -1,43 +1,44 @@
 # 📦 Versiones del Stack — Bootcamp Dart
 
-Versiones de referencia para la primera cohorte. Se fijan al iniciar cada cohorte y no se
-actualizan a mitad de curso (evita romper ejemplos ya publicados).
+Versiones exactas, comprobadas el 2026-12-30. No se cambian a mitad de una cohorte.
 
 ## Core
 
-| Tecnología | Versión | Notas |
-|---|---|---|
-| Dart | canal stable vigente | `dart --version` |
-| Docker | 27+ | Container runtime |
-| Docker Compose | 2.31+ | Orquestación |
-
-> ⚠️ Igual que `bc-flutter`, aquí **no fijamos un número de versión exacto por adelantado**: el
-> canal `stable` de Dart cambia con frecuencia y una versión hardcodeada hoy puede no existir ya
-> al iniciar la cohorte. El instructor debe correr `dart --version` el primer día de clase y
-> documentar el resultado exacto aquí antes de generar el contenido de la semana 1.
-
-## Paquetes por fase
-
-| Fase | Paquete | Versión pineada | Rol |
+| Tecnología | Versión | Publicada | Notas |
 |---|---|---|---|
-| Testing (S9) | `test` | por confirmar en pub.dev al iniciar cohorte | Framework de testing unitario del SDK |
-| Testing (S9) | `mockito` o `mocktail` | por confirmar en pub.dev al iniciar cohorte | Mocking en tests |
-| Tooling (S9) | `args` | por confirmar en pub.dev al iniciar cohorte | Parseo de flags/argumentos de CLI |
-| Tooling (S9) | `path` | por confirmar en pub.dev al iniciar cohorte | Manipulación de rutas multiplataforma |
-| Lint | `lints` / `dart_code_metrics` | por confirmar en pub.dev al iniciar cohorte | Reglas de análisis estático (`analysis_options.yaml`) |
+| Imagen Docker `dart` | 3.14.3, con digest | 2026-12-11 | Fijada en cada `Dockerfile` |
+| Dart SDK local | 3.12 o superior, menor que 4 | 3.12.0: 2026-05-20 | `environment.sdk: ^3.12.0` |
+| Docker | 27+ | — | |
+| Docker Compose | 2.31+ | — | |
 
-## Política de pineo
+La imagen lleva versión **y** digest: una etiqueta se puede volver a publicar con otro contenido, el digest
+no.
 
-- Paquetes **core del curso** (los usados en teoría/prácticas/proyectos): versión exacta en el
-  `pubspec.yaml` de referencia del instructor (sin `^`), para reproducibilidad entre cohortes.
-- Paquetes de **desarrollo/tooling** (`lints`, etc.): pueden usar rango de compatibilidad
-  estándar de `pub`.
-- Actualizar esta tabla cada vez que se fije una versión — no dejarla en "canal stable vigente"
-  una vez arrancada la cohorte.
+## Paquetes
 
-## Calendario de auditoría
+| Paquete | Versión | Publicada | Desde | Rol |
+|---|---|---|---|---|
+| `lints` | 6.1.0 | 2026-01-30 | S01 | Reglas de `dart analyze` |
+| `test` | 1.34.0 | 2026-12-08 | S02 | Tests dados; se escriben propios en S10 |
+| `mocktail` | 1.0.5 | 2026-04-10 | S10 | Dobles de prueba |
+| `args` | 2.7.0 | 2025-03-12 | S11 | Argumentos de CLI |
+| `path` | 1.9.1 | 2024-10-17 | S11 | Rutas multiplataforma |
 
-- Auditoría de dependencias (`dart pub outdated`, avisos de `pub.dev`) al inicio de cada
-  cohorte, antes de generar contenido nuevo.
-- Revisión de CVEs conocidos en paquetes core — documentar hallazgos aquí si aplica, siguiendo
-  el mismo formato que `bc-fastapi/docs/dependency-security-policy.md`.
+## Política
+
+- **Versión exacta, nunca un rango ni una etiqueta móvil** (`stable`, `latest`, `any`).
+- **Nunca una versión con menos de 7 días.** Los paquetes comprometidos suelen detectarse y retirarse en ese
+  plazo.
+- El `pubspec.lock` de cada starter se versiona: fija también las dependencias indirectas.
+  `dart pub get --enforce-lockfile` falla si no coincide.
+- Las GitHub Actions se fijan por SHA.
+
+## Cómo actualizar
+
+1. Consulta la fecha en `https://pub.dev/packages/<paquete>/versions` y descarta lo que tenga menos de 7 días.
+2. Cambia la versión en los `pubspec.yaml` y corre `dart pub get`.
+3. Revisa los avisos de seguridad que muestra `dart pub get` y la salida de `dart pub outdated`.
+4. Corre `./scripts/compilar-starters.sh week-NN` en cada semana afectada.
+5. Actualiza esta tabla.
+
+Auditoría completa al inicio de cada cohorte.

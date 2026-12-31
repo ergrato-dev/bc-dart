@@ -1,7 +1,7 @@
-/// Ejercicio 01 — Herencia, Clases Abstractas e Implements
-/// Qué: practicar extends, super, clases abstractas, polimorfismo e implements.
-/// Para qué: son la base para modelar jerarquías y contratos entre clases.
-/// Impacto: sin esto no puedes reutilizar comportamiento entre clases relacionadas.
+// Ejercicio 01 — Herencia, Clases Abstractas e Implements
+// Qué: practicar extends, super, clases abstractas, polimorfismo e implements.
+// Para qué: son la base para modelar jerarquías y contratos entre clases.
+// Impacto: sin esto no puedes reutilizar comportamiento entre clases relacionadas.
 
 void main() {
   print('=== Ejercicio 01: Herencia, Abstractas e Implements ===');

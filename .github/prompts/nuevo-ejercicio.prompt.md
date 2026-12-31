@@ -141,11 +141,11 @@ name: ejercicio_xx_nombre
 publish_to: 'none'
 
 environment:
-  sdk: '>=3.5.0 <4.0.0'
+  sdk: ^3.12.0
 
 dev_dependencies:
-  test: 1.25.0
-  lints: 5.0.0
+  test: 1.34.0
+  lints: 6.1.0
 ```
 
 ## Instrucciones para el agente

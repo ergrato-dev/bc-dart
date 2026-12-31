@@ -1,10 +1,8 @@
 # Videografía — Semana 04: POO, Clases y Constructores
 
-- [Dart programming language — canal oficial](https://www.youtube.com/@dart_dev) — charlas del
-  equipo de Dart, incluye contenido sobre diseño de clases y constructores
-- [DartPad](https://dartpad.dev/) — no es un video, pero es el sandbox oficial para probar
-  clases, constructores y getters/setters sin instalar nada
+Solo se enlazan videos publicados hace menos de un año, con su fecha comprobada. Hoy no hay ninguno para esta
+semana. En su lugar, usa la documentación oficial y prueba los ejemplos en DartPad:
 
-> 📌 Prioriza fuentes oficiales (canal `dart_dev`) sobre tutoriales de terceros — los
-> constructores `factory` y el patrón de constructor privado (`Clase._`) se explican con
-> matices distintos según el tutorial; la documentación oficial es la referencia consistente.
+- [dart.dev — Classes](https://dart.dev/language/classes)
+- [dart.dev — Constructors](https://dart.dev/language/constructors)
+- [DartPad](https://dartpad.dev/) — editor oficial en el navegador, sin instalación

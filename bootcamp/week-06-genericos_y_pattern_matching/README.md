@@ -1,6 +1,6 @@
 # Semana 06 — Genéricos y Pattern Matching
 
-> **Fase 2 — POO y Tipos Avanzados** | Semana 6 de 10 | ⏱️ 6 horas
+> **Fase 2 — POO y Tipos Avanzados** | Semana 6 de 12 | ⏱️ 6 horas
 
 Cierre de la Fase 2: código reutilizable con seguridad de tipos (genéricos), agrupar datos sin
 declarar clases desechables (records), y decidir con base en la forma de un valor en vez de

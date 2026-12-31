@@ -1,6 +1,6 @@
 # Semana 05 — Herencia, Mixins y Extensiones
 
-> **Fase 2 — POO y Tipos Avanzados** | Semana 5 de 10 | ⏱️ 6 horas
+> **Fase 2 — POO y Tipos Avanzados** | Semana 5 de 12 | ⏱️ 6 horas
 
 Segunda semana de POO: cómo compartir comportamiento entre clases con `extends`, adoptar
 contratos con `implements`, inyectar comportamiento transversal con mixins, y agregar métodos a

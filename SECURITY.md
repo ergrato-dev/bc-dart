@@ -56,26 +56,41 @@ String? validateEmail(String? value) {
 ### Variables de Entorno y Secretos
 
 ```dart
-// ✅ Nunca hardcodear secretos — usar variables de entorno vía --define o Platform.environment
-final apiKey = const String.fromEnvironment('API_KEY');
+import 'dart:io';
 
-// ❌ NUNCA: final apiKey = "sk-live-abc123...";
+// ✅ Leer el secreto en ejecución y fallar si no está
+String readApiKey() =>
+    Platform.environment['API_KEY'] ?? (throw StateError('Falta la variable API_KEY'));
+
+// ❌ NUNCA: final apiKey = 'sk-live-abc123...';
+// ❌ NUNCA para secretos: String.fromEnvironment('API_KEY')
 ```
+
+`String.fromEnvironment` se resuelve al **compilar**: el valor queda escrito dentro del binario y cualquiera
+puede extraerlo. Úsalo solo para configuración pública.
 
 ### Manejo Seguro de Archivos (`dart:io`)
 
 ```dart
-// ✅ Validar rutas antes de leer/escribir — evita path traversal
 import 'dart:io';
 
-Future<void> readUserFile(String fileName) async {
-  final safeName = fileName.split(Platform.pathSeparator).last;
-  final file = File('data/$safeName');
-  if (!file.existsSync()) throw FileSystemException('Archivo no encontrado', safeName);
-  await file.readAsString();
+import 'package:path/path.dart' as p;
+
+// ✅ Resolver la ruta y comprobar que sigue dentro de la carpeta permitida
+Future<String> readUserFile(String fileName) async {
+  final root = Directory('data').resolveSymbolicLinksSync();
+  final target = p.canonicalize(p.join(root, fileName));
+  if (!p.isWithin(root, target)) throw ArgumentError('Ruta no permitida');
+
+  final file = File(target);
+  if (!file.existsSync()) throw FileSystemException('Archivo no encontrado', fileName);
+  // Un enlace simbólico dentro de data/ podría apuntar fuera: se comprueba el destino real.
+  if (!p.isWithin(root, file.resolveSymbolicLinksSync())) throw ArgumentError('Ruta no permitida');
+  return file.readAsString();
 }
 
-// ❌ NUNCA usar directamente una ruta provista por el usuario sin sanear
+// ❌ NUNCA usar directamente una ruta provista por el usuario
+// ❌ Insuficiente: quedarse con lo que sigue al último separador; '..' pasa igual
 ```
 
 ### Ejecución de Procesos (`Process.run`)
@@ -101,8 +116,9 @@ if (name is! String) throw const FormatException('campo "name" inválido');
 
 Mantenemos las dependencias actualizadas para evitar vulnerabilidades conocidas. Usamos:
 
-- Versiones exactas (`pubspec.yaml` sin `^`/`>=` en paquetes core del curso) para reproducibilidad
-- `dart pub outdated` y Dependabot para alertas automáticas
+- Versiones exactas en `pubspec.yaml`, con 7 días o más de publicadas, y `pubspec.lock` versionado
+- Imagen Docker fijada por versión y digest; GitHub Actions fijadas por SHA
+- `dart pub outdated`, los avisos de seguridad de `dart pub get` y las alertas de Dependabot
 - Auditorías regulares de seguridad
 
 ---

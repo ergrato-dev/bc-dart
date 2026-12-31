@@ -19,8 +19,7 @@ reglas de negocio que ocurren con frecuencia.
 
 ## 📋 Tu Dominio Asignado
 
-**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp, vía
-`sena/eval-semanal`]
+**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp]
 
 > 📌 Recuerda: tu implementación debe ser coherente con tu dominio.
 > No copies implementaciones de otros aprendices.

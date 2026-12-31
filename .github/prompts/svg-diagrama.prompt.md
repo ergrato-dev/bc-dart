@@ -54,7 +54,7 @@ educativa, siguiendo los estándares del bootcamp.
 Mostrar la cadena de decisiones: `variable` → `?` (nullable) → `??`/`??=` (fallback) →
 `!` (assert non-null, con advertencia de riesgo).
 
-### Diagrama de arquitectura en capas (semana 10, puente a bc-flutter)
+### Diagrama de arquitectura en capas (semana 12, puente a bc-flutter)
 
 Mostrar la separación:
 

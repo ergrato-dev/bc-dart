@@ -7,7 +7,7 @@ requiere Android Studio, Xcode ni emulador/simulador: es un único SDK, sin tool
 
 | Herramienta | Notas |
 |-------------|-------|
-| Dart SDK (canal stable) | `dart --version` debe responder sin errores |
+| Dart SDK 3.12 o superior | `dart --version` debe responder sin errores |
 | VS Code | Recomendado, con la extensión `Dart-Code.dart-code` |
 
 ## 1. Instalar Dart
@@ -24,7 +24,7 @@ dart --version
 git clone https://github.com/ergrato-dev/bc-dart.git
 cd bc-dart/bootcamp/week-01-fundamentos_dart_y_entorno/3-proyecto/starter
 dart pub get
-dart run
+dart run bin/main.dart
 ```
 
 ## 3. Verificar Coherencia con la Versión Pineada del Curso

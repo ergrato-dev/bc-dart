@@ -5,7 +5,7 @@ services:
       - .:/app
       - dart-pub-cache:/root/.pub-cache
     working_dir: /app
-    command: dart test
+    command: dart --version
 
 volumes:
   dart-pub-cache:

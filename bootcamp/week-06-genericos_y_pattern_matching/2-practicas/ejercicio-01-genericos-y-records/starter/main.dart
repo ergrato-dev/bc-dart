@@ -1,9 +1,9 @@
-/// Ejercicio 01 — Genéricos y Records
-/// Qué: practicar clases genéricas, bounded generics y records (posicional/nombrado).
-/// Para qué: reutilizar estructuras de datos sin perder seguridad de tipos ni escribir clases
-/// desechables solo para agrupar valores.
-/// Impacto: sin esto duplicarías una `Repository` por cada tipo, y usarías listas/maps sueltos
-/// para lo que un record modela de forma más segura y legible.
+// Ejercicio 01 — Genéricos y Records
+// Qué: practicar clases genéricas, bounded generics y records (posicional/nombrado).
+// Para qué: reutilizar estructuras de datos sin perder seguridad de tipos ni escribir clases
+// desechables solo para agrupar valores.
+// Impacto: sin esto duplicarías una `Repository` por cada tipo, y usarías listas/maps sueltos
+// para lo que un record modela de forma más segura y legible.
 
 void main() {
   print('=== Ejercicio 01: Genéricos y Records ===');

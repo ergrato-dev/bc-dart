@@ -1,8 +1,8 @@
-/// Ejercicio 01 — Try/Catch y Excepciones Personalizadas
-/// Qué: practicar on/catch por tipo, finally, excepciones propias con contexto y rethrow.
-/// Para qué: reaccionar distinto según el tipo de fallo y garantizar liberación de recursos.
-/// Impacto: sin esto, un error no manejado detiene el programa completo en vez de degradar con
-/// un mensaje útil, y perderías el stack trace real al relanzar mal un error.
+// Ejercicio 01 — Try/Catch y Excepciones Personalizadas
+// Qué: practicar on/catch por tipo, finally, excepciones propias con contexto y rethrow.
+// Para qué: reaccionar distinto según el tipo de fallo y garantizar liberación de recursos.
+// Impacto: sin esto, un error no manejado detiene el programa completo en vez de degradar con
+// un mensaje útil, y perderías el stack trace real al relanzar mal un error.
 
 void main() {
   print('=== Ejercicio 01: Try/Catch y Excepciones Personalizadas ===');

@@ -3,18 +3,18 @@
 ## 📋 Contexto del Bootcamp
 
 Este repo es contenido de bootcamp (Dart puro, sin framework), no una app en producción — el
-código de `starter/` y `solution/` es material didáctico, evalúalo con ese criterio.
+código de `starter/` es material didáctico, evalúalo con ese criterio.
 
 ### 📊 Datos del Bootcamp
 
 | Dato | Valor |
 |---|---|
-| Duración | 10 semanas |
-| Horas totales | 60 horas |
-| Ritmo | 6h/semana (2h teoría, 2h prácticas, 2h proyecto) |
+| Duración | 12 semanas |
+| Horas totales | 120 horas |
+| Ritmo | 10h/semana (3h teoría, 4h prácticas, 3h proyecto) |
 | Perfil de entrada | Ya programa (POO, control de flujo, funciones); Dart es nuevo |
-| Alcance | Solo el lenguaje Dart — sin Flutter, sin widgets, sin dart:io de servidor |
-| Cierre | Semana 10 = puente explícito hacia `bc-flutter` (arquitectura en capas, sin imports de Flutter) |
+| Alcance | Solo el lenguaje Dart — sin Flutter, sin widgets, sin servidores |
+| Cierre | Semana 12 = puente explícito hacia `bc-flutter` (arquitectura en capas, sin imports de Flutter) |
 
 ## 🎯 Objetivos de Aprendizaje
 
@@ -25,17 +25,17 @@ Ver la lista completa en [README.md](../README.md#-objetivos) y el temario detal
 
 ### Distribución por Fases
 
-#### **Fase 1 — Fundamentos del Lenguaje (Semanas 1-2)** — 12 horas
-Entorno/tooling, variables, null safety, control de flujo, funciones.
+#### **Fase 1 — Fundamentos del Lenguaje (Semanas 1-2)** — 20 horas
+Entorno/tooling, variables, null safety, conversiones, control de flujo, funciones, bibliotecas.
 
-#### **Fase 2 — POO y Tipos Avanzados (Semanas 3-6)** — 24 horas
+#### **Fase 2 — POO y Tipos Avanzados (Semanas 3-6)** — 40 horas
 Colecciones/iterables, clases, herencia/mixins/extensiones, genéricos, records, pattern
 matching, sealed classes.
 
-#### **Fase 3 — Manejo de Errores y Asincronía (Semanas 7-8)** — 12 horas
+#### **Fase 3 — Manejo de Errores y Asincronía (Semanas 7-9)** — 30 horas
 Excepciones, patrón Result, Future/async/await, Streams, isolates.
 
-#### **Fase 4 — Herramientas y Proyecto Final (Semanas 9-10)** — 12 horas
+#### **Fase 4 — Herramientas y Proyecto Final (Semanas 10-12)** — 30 horas
 Testing, paquetes/pub, JSON, CLI apps, proyecto puente a bc-flutter.
 
 ## 🗂️ Estructura de Carpetas
@@ -47,18 +47,20 @@ bootcamp/week-XX-tema_principal/
 ├── 0-assets/                # SVG diagramas, tema oscuro
 ├── 1-teoria/                # NN-tema.md, ~150-200 líneas c/u
 ├── 2-practicas/              # NN-ejercicio-nombre/README.md + starter/ (patrón uncomment)
-├── 3-proyecto/               # README.md + starter/ + solution/ (gitignored)
+├── 3-proyecto/               # README.md + starter/ (lib/, bin/, test/)
 ├── 4-recursos/                # ebooks-free/, videografia/, webgrafia/
 └── 5-glosario/                # README.md, términos alfabetizados
 ```
 
-Semana 10 (final) es la única excepción: solo `README.md` + `rubrica-evaluacion.md` +
+Semana 12 (final) es la única excepción: solo `README.md` + `rubrica-evaluacion.md` +
 `3-proyecto/` + `5-glosario/` (sin `0-assets/1-teoria/2-practicas/4-recursos`).
 
 ### 📁 Carpetas Raíz
 
 - `docs/` — plan de estudios, versiones del stack, guías de setup (SDK local y Docker)
-- `scripts/scaffold-bootcamp.sh` — genera la estructura de las 10 semanas (idempotente)
+- `scripts/scaffold-bootcamp.sh` — genera la estructura de las 12 semanas (idempotente)
+- `scripts/compilar-starters.sh week-NN` — comprueba prácticas, starter y solución de una semana
+- `scripts/verificar-enlaces.sh` — comprueba enlaces, SVG y normas de formato
 - `.github/prompts/` — prompts para generar contenido semana a semana
 - `assets/` — recursos visuales del README raíz
 
@@ -96,19 +98,24 @@ print('--- Paso 1: Título ---');
 final items = [];
 ```
 
-No llevan carpeta `solution/` — el estudiante verifica con `dart run`/`dart test`.
+Cada semana lleva 4 ejercicios. No llevan carpeta `solution/` — el estudiante verifica con `dart run`/`dart test`.
 
 ### 3. Proyecto (`3-proyecto/`)
 
-Usa **TODOs genéricos** (`Item`/`Entity`) adaptables al dominio asignado. A diferencia de
-`2-practicas/`, sí lleva `solution/` — está en `.gitignore`, nunca se elimina esa línea ni se
-sube.
+Usa nombres **genéricos** (`Item`/`Entity`) adaptables al dominio asignado:
+
+- `lib/`: firmas documentadas con `///` y cuerpo `throw UnimplementedError('Paso N')`. **Nunca** la solución
+  comentada.
+- `test/`: tests dados, que fallan en el starter y pasan al implementar. La semana 1 no lleva: aún no hay
+  funciones.
+- `bin/main.dart`: programa que usa `lib/`.
+
+La solución del instructor **no vive en este repo**: va al repo privado
+`bc-instructor/bc-dart/week-NN-slug/3-proyecto/`. No crear `solution/` aquí.
 
 #### 🏛️ Política de Dominios Únicos (Anticopia)
 
-Los dominios **NO se definen en este repo**. Catálogo único compartido en
-`bc-sql/scripts/assign_domains.py` (150 dominios, 15 reservados para ejemplos), asignado y
-trackeado por la app `sena/eval-semanal`. **Biblioteca** es el dominio canónico usado en toda
+Los dominios **NO se definen en este repo**: los asigna el instructor. **Biblioteca** es el dominio canónico usado en toda
 la teoría/ejemplos de este repo — nunca se asigna a un estudiante.
 
 Las instrucciones de proyecto deben ser genéricas y adaptables a cualquier dominio, con
@@ -141,7 +148,7 @@ detalle completo de tipos y scopes.
 
 ## ⚠️ Notas operativas
 
-- `**/solution/` está en `.gitignore` por política anticopia — nunca lo elimines del
+- `**/solution/` está en `.gitignore` como red de seguridad — nunca lo elimines del
   `.gitignore` ni sugieras subirlo.
 - Antes de generar contenido de una semana, lee el `README.md` de la semana anterior para
   mantener coherencia de progresión (qué conceptos ya se enseñaron, qué nombres de dominio de

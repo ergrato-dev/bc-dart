@@ -1,7 +1,7 @@
-/// Ejercicio 02 — Mixins y Extension Methods
-/// Qué: practicar mixins con `with`, composición de varios mixins y extension methods.
-/// Para qué: reutilizar comportamiento sin herencia múltiple, y extender tipos existentes.
-/// Impacto: sin esto duplicarías lógica compartida entre clases sin relación de herencia.
+// Ejercicio 02 — Mixins y Extension Methods
+// Qué: practicar mixins con `with`, composición de varios mixins y extension methods.
+// Para qué: reutilizar comportamiento sin herencia múltiple, y extender tipos existentes.
+// Impacto: sin esto duplicarías lógica compartida entre clases sin relación de herencia.
 
 void main() {
   print('=== Ejercicio 02: Mixins y Extension Methods ===');

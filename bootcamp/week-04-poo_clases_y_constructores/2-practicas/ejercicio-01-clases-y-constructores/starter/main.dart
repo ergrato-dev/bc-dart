@@ -1,7 +1,7 @@
-/// Ejercicio 01 — Clases y Constructores
-/// Qué: practicar constructor normal, nombrado, const y factory.
-/// Para qué: son las cuatro formas de construir objetos en Dart.
-/// Impacto: sin esto no puedes modelar datos con clases propias.
+// Ejercicio 01 — Clases y Constructores
+// Qué: practicar constructor normal, nombrado, const y factory.
+// Para qué: son las cuatro formas de construir objetos en Dart.
+// Impacto: sin esto no puedes modelar datos con clases propias.
 
 void main() {
   print('=== Ejercicio 01: Clases y Constructores ===');

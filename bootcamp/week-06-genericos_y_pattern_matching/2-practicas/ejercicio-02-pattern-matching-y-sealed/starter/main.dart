@@ -1,10 +1,10 @@
-/// Ejercicio 02 — Pattern Matching y Sealed Classes
-/// Qué: practicar switch expression con patrones lógicos/de objeto, guardas when,
-/// sealed classes con switch exhaustivo, e if-case.
-/// Para qué: tomar decisiones basadas en la forma y el contenido de un valor, con el analyzer
-/// verificando que no falte ningún caso.
-/// Impacto: sin esto los switch quedan incompletos en silencio (un case olvidado no avisa) y el
-/// código termina con cadenas de if/else anidadas mucho más difíciles de mantener.
+// Ejercicio 02 — Pattern Matching y Sealed Classes
+// Qué: practicar switch expression con patrones lógicos/de objeto, guardas when,
+// sealed classes con switch exhaustivo, e if-case.
+// Para qué: tomar decisiones basadas en la forma y el contenido de un valor, con el analyzer
+// verificando que no falte ningún caso.
+// Impacto: sin esto los switch quedan incompletos en silencio (un case olvidado no avisa) y el
+// código termina con cadenas de if/else anidadas mucho más difíciles de mantener.
 
 void main() {
   print('=== Ejercicio 02: Pattern Matching y Sealed Classes ===');

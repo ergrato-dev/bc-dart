@@ -1,6 +1,6 @@
 # Semana 04 — POO: Clases y Constructores
 
-> **Fase 2 — POO y Tipos Avanzados** | Semana 4 de 10 | ⏱️ 6 horas
+> **Fase 2 — POO y Tipos Avanzados** | Semana 4 de 12 | ⏱️ 6 horas
 
 Primera semana de programación orientada a objetos: cómo modelar datos con clases propias,
 los cuatro tipos de constructor, y cómo encapsular estado con getters/setters y miembros

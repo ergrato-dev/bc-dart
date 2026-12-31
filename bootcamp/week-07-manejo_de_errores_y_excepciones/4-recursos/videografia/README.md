@@ -1,10 +1,8 @@
 # Videografía — Semana 07: Manejo de Errores y Excepciones
 
-- [Dart programming language — canal oficial](https://www.youtube.com/@dart_dev) — charlas del
-  equipo de Dart sobre manejo de errores y patrones de diseño del lenguaje
-- [DartPad](https://dartpad.dev/) — no es un video, pero es el sandbox oficial para probar
-  `try`/`catch`, excepciones propias y el patrón `Result` sin instalar nada
+Solo se enlazan videos publicados hace menos de un año, con su fecha comprobada. Hoy no hay ninguno para esta
+semana. En su lugar, usa la documentación oficial y prueba los ejemplos en DartPad:
 
-> 📌 Prioriza fuentes oficiales sobre tutoriales de terceros que mezclan `Result`/`Either` con
-> paquetes externos (ej. `dartz`, `fpdart`) — este bootcamp enseña la versión "desde cero" con
-> `sealed class` para que entiendas el mecanismo antes de adoptar un paquete que lo empaquete.
+- [dart.dev — Error handling](https://dart.dev/language/error-handling)
+- [dart.dev — Class modifiers](https://dart.dev/language/class-modifiers)
+- [DartPad](https://dartpad.dev/) — editor oficial en el navegador, sin instalación

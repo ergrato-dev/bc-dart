@@ -15,16 +15,15 @@ que cada aprendiz adapta a su dominio asignado.
 
 | Ejercicios (2-practicas/)         | Proyectos (3-proyecto/)              |
 | --------------------------------- | ------------------------------------ |
-| Código comentado para descomentar | TODOs para implementar desde cero    |
-| Sin `solution/`                   | Con `solution/` (oculta, .gitignore) |
+| Código comentado para descomentar | Firmas y tests para implementar      |
+| Sin `solution/`                   | Solución en `bc-instructor` (privado) |
 | Instructor guía paso a paso       | Estudiante implementa autónomamente  |
 | Concepto único y acotado          | Integración de múltiples conceptos   |
 
 ## Política de Dominios Únicos
 
 Las instrucciones del proyecto deben ser **genéricas y adaptables** a cualquier dominio. Los
-dominios NO se definen aquí — vienen del catálogo compartido `bc-sql/scripts/assign_domains.py`
-vía `sena/eval-semanal`. Incluir siempre ejemplos de adaptación usando el dominio canónico
+dominios NO se definen aquí: los asigna el instructor. Incluir siempre ejemplos de adaptación usando el dominio canónico
 (Biblioteca) más 2-3 ejemplos adicionales tomados del catálogo:
 
 - 📖 Biblioteca (canónico) → libros, autores, préstamos
@@ -53,7 +52,8 @@ vía `sena/eval-semanal`. Incluir siempre ejemplos de adaptación usando el domi
             └── item_service.dart     ← lógica de negocio con TODOs
 ```
 
-> ⚠️ NO crear la carpeta `solution/` — está en `.gitignore`.
+> ⚠️ NO crear `solution/`: la solución va a `bc-instructor/bc-dart/week-NN-slug/3-proyecto/`.
+> `starter/` lleva también `test/`, `analysis_options.yaml` y `pubspec.lock`.
 
 ## Convenciones obligatorias
 
@@ -64,7 +64,7 @@ vía `sena/eval-semanal`. Incluir siempre ejemplos de adaptación usando el domi
 - **dart pub** exclusivamente, versiones exactas para paquetes core
 - **TODOs genéricos**: usar `Item`/`Entity` como nombres genéricos
 - **Comentarios NOTA PARA EL APRENDIZ**: guiar la adaptación al dominio
-- **Docker**: incluir `Dockerfile`/`docker-compose.yml` (imagen `dart:stable`) para `analyze`/`test`/`run`
+- **Docker**: incluir `Dockerfile`/`docker-compose.yml` (imagen fijada por versión y digest) para `analyze`/`test`/`run`
 
 ## README.md del proyecto
 
@@ -80,7 +80,7 @@ Implementar [concepto] aplicado a tu dominio asignado, integrando
 
 ## 📋 Tu Dominio Asignado
 
-**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp, vía `sena/eval-semanal`]
+**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp]
 
 > 📌 Recuerda: tu implementación debe ser coherente con tu dominio.
 > No copies implementaciones de otros aprendices.
@@ -160,7 +160,7 @@ class Item {
 4. Crear `starter/.env.example` solo si el proyecto requiere variables de entorno
 5. Crear `starter/bin/main.dart` con TODOs y comentarios de adaptación
 6. Crear `starter/lib/models/item.dart` con clase genérica + TODO para atributos del dominio
-7. Crear `starter/lib/repository/` y `starter/lib/services/` con funciones vacías + TODOs
+7. Crear `starter/lib/repository/` y `starter/lib/services/` con firmas y `throw UnimplementedError('Paso N')`, más `starter/test/` con los tests dados
 8. NO crear `solution/`
 
 ## Datos del proyecto a crear

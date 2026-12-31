@@ -83,7 +83,7 @@ cd bootcamp/week-06-genericos_y_pattern_matching/3-proyecto/starter
 docker compose run --rm dart dart pub get
 docker compose run --rm dart dart analyze
 docker compose run --rm dart dart test
-docker compose run --rm dart dart run
+docker compose run --rm dart dart run bin/main.dart
 ```
 
 ---
@@ -94,7 +94,7 @@ docker compose run --rm dart dart run
 docker compose run --rm dart dart format .   # formateo
 docker compose run --rm dart dart analyze    # análisis estático
 docker compose run --rm dart dart test       # unit tests
-docker compose run --rm dart dart run        # ejecutar el programa
+docker compose run --rm dart dart run bin/main.dart  # ejecutar el programa
 docker compose run --rm dart bash             # shell interactiva
 docker compose down -v                          # reset completo (borra pub-cache)
 ```
@@ -112,8 +112,9 @@ newgrp docker
 
 ### Imagen desactualizada
 
+La versión está fijada en el `Dockerfile`. Si el repo la cambió, reconstruye:
+
 ```bash
-docker compose pull
 docker compose build --no-cache
 ```
 

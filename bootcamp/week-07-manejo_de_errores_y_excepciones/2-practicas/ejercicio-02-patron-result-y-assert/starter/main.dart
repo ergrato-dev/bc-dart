@@ -1,9 +1,9 @@
-/// Ejercicio 02 — Patrón Result y Assert
-/// Qué: practicar Result<T> sellado consumido con switch exhaustivo, y assert para invariantes.
-/// Para qué: modelar fallos esperados de negocio como valores, y proteger invariantes internas
-/// sin depender de excepciones para lo que el compilador puede verificar.
-/// Impacto: sin esto, cada fallo de negocio se vuelve una excepción que el llamador puede
-/// olvidar manejar, y las invariantes internas solo se descubren cuando ya rompieron algo.
+// Ejercicio 02 — Patrón Result y Assert
+// Qué: practicar Result<T> sellado consumido con switch exhaustivo, y assert para invariantes.
+// Para qué: modelar fallos esperados de negocio como valores, y proteger invariantes internas
+// sin depender de excepciones para lo que el compilador puede verificar.
+// Impacto: sin esto, cada fallo de negocio se vuelve una excepción que el llamador puede
+// olvidar manejar, y las invariantes internas solo se descubren cuando ya rompieron algo.
 
 void main() {
   print('=== Ejercicio 02: Patrón Result y Assert ===');

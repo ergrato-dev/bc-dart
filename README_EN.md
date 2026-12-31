@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey.svg" alt="License CC BY-NC-SA 4.0"></a>
-  <a href="#"><img src="https://img.shields.io/badge/weeks-10-yellow.svg" alt="10 Weeks"></a>
-  <a href="#"><img src="https://img.shields.io/badge/hours-60-orange.svg" alt="60 Hours"></a>
+  <a href="#"><img src="https://img.shields.io/badge/weeks-12-yellow.svg" alt="12 Weeks"></a>
+  <a href="#"><img src="https://img.shields.io/badge/hours-120-orange.svg" alt="120 Hours"></a>
   <a href="#"><img src="https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white" alt="Dart"></a>
 </p>
 
@@ -15,11 +15,11 @@
 
 ---
 
-> 🚧 **Under construction: 7 of 10 weeks published.** Weeks 01 to 07 are available today; the rest are pending and their syllabus may change.
+> 🚧 **Under construction: 7 of 12 weeks published.** Weeks 01 to 07 are available today. Weeks 01 to 03 already hold 10 hours of content; weeks 04 to 07 stay at 6 hours while they are expanded. The rest are pending and their syllabus may change. See the [week index](bootcamp/README.md) (in Spanish).
 
 ## 📋 Description
 
-Intensive **10-week (~2.5 months)** bootcamp focused on **pure Dart** — the language, with no
+Intensive **12-week (~3 months)** bootcamp focused on **pure Dart** — the language, with no
 framework on top. Designed to take developers with **prior programming experience (OOP, control
 flow, functions) but no Dart** to a deep command of the language: null safety, collections,
 advanced OOP, generics, pattern matching, asynchrony, testing and packaging — with the final
@@ -72,12 +72,12 @@ This material was developed with the assistance of generative AI. The bootcamp a
 
 |              Phase              | Weeks | Hours | Main Topics                                                              |
 | :------------------------------: | :---: | :---: | -------------------------------------------------------------------------- |
-| **Language Fundamentals**         |  1-2  |  12h  | Environment/tooling, variables, null safety, control flow, functions       |
-| **OOP and Advanced Types**        |  3-6  |  24h  | Collections, classes, inheritance/mixins/extensions, generics, pattern matching |
-| **Error Handling and Asynchrony** |  7-8  |  12h  | Exceptions, Result pattern, Future/async/await, Streams, isolates          |
-| **Tooling and Final Project**     | 9-10  |  12h  | Testing, packages/pub, JSON, CLI apps, bc-flutter bridge project           |
+| **Language Fundamentals**         |  1-2  |  20h  | Environment/tooling, variables, null safety, control flow, functions       |
+| **OOP and Advanced Types**        |  3-6  |  40h  | Collections, classes, inheritance/mixins/extensions, generics, pattern matching |
+| **Error Handling and Asynchrony** |  7-9  |  30h  | Exceptions, Result pattern, Future/async/await, Streams, isolates          |
+| **Tooling and Final Project**     | 10-12 |  30h  | Testing, packages/pub, JSON, CLI apps, bc-flutter bridge project           |
 
-**Total: 10 weeks** | **60 hours** of intensive training
+**Total: 12 weeks** | **120 hours** of intensive training
 
 ---
 
@@ -115,7 +115,7 @@ See the full week-by-week syllabus in [docs/plan-estudios.md](docs/plan-estudios
 
 | Technology            | Use                                   |
 | ----------------------- | -------------------------------------- |
-| Dart (stable channel)    | Sole course language (null safety)    |
+| Dart 3.14.3              | Sole course language (null safety)    |
 | `test`                    | Unit testing                          |
 | `args`                    | CLI argument parsing                  |
 | `path`                    | Cross-platform path handling          |
@@ -194,11 +194,13 @@ See [docs/setup/README.md](docs/setup/README.md) for the full flow.
 - 👥 **Peer Code Review**
 - 🎮 **Live Coding**
 
-### Time Distribution (6h/week)
+### Time Distribution (10h/week)
 
-- **Theory**: 2 hours
-- **Practice**: 2 hours
-- **Project**: 2 hours
+- **Theory**: 3 hours
+- **Practice**: 4 hours
+- **Project**: 3 hours
+
+Week 12 devotes its 10 hours to the final project.
 
 ### Evaluation
 
@@ -215,10 +217,8 @@ Every week includes three types of evidence:
 ## 🏛️ Unique Domains Policy (Anti-Copy)
 
 Each learner receives a **unique domain assigned by the instructor** from day one, used across
-every project in the bootcamp. Domains are **not defined in this repo** — they're assigned and
-tracked by the `sena/eval-semanal` app over the shared catalog
-`bc-sql/scripts/assign_domains.py` (150 domains, 15 reserved for examples). The canonical domain
-used across all theory/examples in this repo is **Library** (`Biblioteca`) — never assigned to
+every project in the bootcamp. Domains are **not defined in this repo**: the instructor assigns
+one to each learner. The canonical domain used across all theory/examples in this repo is **Library** (`Biblioteca`) — never assigned to
 a student.
 
 **Goal:**
@@ -230,7 +230,7 @@ a student.
 
 **Instructor responsibilities:**
 
-1. Assign a unique domain to each learner at the start (via `sena/eval-semanal`)
+1. Assign a unique domain to each learner at the start
 2. Keep a record of assigned domains
 3. Never repeat domains within the same group
 4. Validate domain consistency during evaluations
@@ -239,7 +239,6 @@ a student.
 
 ## 📞 Support
 
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/ergrato-dev/bc-dart/discussions)
 - 🐛 **Issues**: [GitHub Issues](https://github.com/ergrato-dev/bc-dart/issues)
 
 ---
@@ -288,7 +287,7 @@ See the [LICENSE](LICENSE) file for the full text.
 
 <p align="center">
   <strong>🎓 Dart Bootcamp - Zero to Hero</strong><br>
-  <em>From zero Dart knowledge to deep language mastery in 2.5 months</em>
+  <em>From zero Dart knowledge to deep language mastery in 3 months</em>
 </p>
 
 <p align="center">

@@ -1,6 +1,6 @@
 # Semana 07 — Manejo de Errores y Excepciones
 
-> **Fase 3 — Manejo de Errores y Asincronía** | Semana 7 de 10 | ⏱️ 6 horas
+> **Fase 3 — Manejo de Errores y Asincronía** | Semana 7 de 12 | ⏱️ 6 horas
 
 Primera semana de la Fase 3: capturar y clasificar excepciones, declarar las propias con
 contexto, y una estrategia moderna para fallos esperados de negocio — el patrón `Result`
@@ -67,4 +67,4 @@ reglas de negocio como `ValidationResult` sellado, consumido con `switch` exhaus
 
 ## 🔗 Navegación
 
-[← Semana 06 — Genéricos y Pattern Matching](../week-06-genericos_y_pattern_matching/README.md) | [Semana 08 — Asincronía: Futures, Streams e Isolates →](../week-08-asincronia_futures_streams_isolates/README.md)
+[← Semana 06 — Genéricos y Pattern Matching](../week-06-genericos_y_pattern_matching/README.md) | [Semana 08 — Asincronía: Futures y async/await →](../week-08-asincronia_futures_y_async_await/README.md)

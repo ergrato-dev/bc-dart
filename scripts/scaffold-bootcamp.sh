@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ============================================================
 # scaffold-bootcamp.sh
-# Genera la estructura completa de las 10 semanas del bootcamp.
+# Genera la estructura completa de las 12 semanas del bootcamp.
 # Solo crea archivos si no existen (idempotente).
 # Uso: bash scripts/scaffold-bootcamp.sh
 # ============================================================
@@ -11,12 +11,12 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BASE="$REPO_ROOT/bootcamp"
 
 echo ""
-echo "🚀 Scaffold bc-dart Bootcamp — 10 semanas"
+echo "🚀 Scaffold bc-dart Bootcamp — 12 semanas"
 echo "   Destino: $BASE"
 echo ""
 
-# ─── Datos de semanas (índice 1..10, índice 0 vacío) ────────────────────────
-NUMS=(   ""   "01" "02" "03" "04" "05" "06" "07" "08" "09" "10" )
+# ─── Datos de semanas (índice 1..12, índice 0 vacío) ────────────────────────
+NUMS=(   ""   "01" "02" "03" "04" "05" "06" "07" "08" "09" "10" "11" "12" )
 
 SLUGS=(  ""
   "fundamentos_dart_y_entorno"
@@ -26,8 +26,10 @@ SLUGS=(  ""
   "herencia_mixins_y_extensiones"
   "genericos_y_pattern_matching"
   "manejo_de_errores_y_excepciones"
-  "asincronia_futures_streams_isolates"
-  "paquetes_testing_y_tooling"
+  "asincronia_futures_y_async_await"
+  "streams_e_isolates"
+  "paquetes_y_testing"
+  "json_archivos_y_cli"
   "proyecto_final_arquitectura_y_puente_a_flutter"
 )
 
@@ -39,8 +41,10 @@ TITLES=( ""
   "Herencia, Mixins y Extensiones"
   "Genéricos y Pattern Matching"
   "Manejo de Errores y Excepciones"
-  "Asincronía: Futures, Streams e Isolates"
-  "Paquetes, Testing y Tooling"
+  "Asincronía: Futures y async/await"
+  "Streams e Isolates"
+  "Paquetes y Testing"
+  "JSON, Archivos y CLI"
   "Proyecto Final: Arquitectura y Puente a Flutter"
 )
 
@@ -53,11 +57,13 @@ PHASES=( ""
   "Fase 2 — POO y Tipos Avanzados"
   "Fase 3 — Manejo de Errores y Asincronía"
   "Fase 3 — Manejo de Errores y Asincronía"
+  "Fase 3 — Manejo de Errores y Asincronía"
+  "Fase 4 — Herramientas y Proyecto Final"
   "Fase 4 — Herramientas y Proyecto Final"
   "Fase 4 — Herramientas y Proyecto Final"
 )
 
-TOTAL=10
+TOTAL=12
 
 # ─── Loop principal ──────────────────────────────────────────────────────────
 for I in $(seq 1 $TOTAL); do
@@ -107,6 +113,9 @@ for I in $(seq 1 $TOTAL); do
 
   # 3. Dockerfile / docker-compose.yml del proyecto (plantilla raíz)
   [[ -f "$WEEK_DIR/3-proyecto/starter/Dockerfile" ]] || cp "$REPO_ROOT/Dockerfile" "$WEEK_DIR/3-proyecto/starter/Dockerfile"
+  for F in .dockerignore analysis_options.yaml; do
+    [[ -f "$WEEK_DIR/3-proyecto/starter/$F" ]] || cp "$REPO_ROOT/$F" "$WEEK_DIR/3-proyecto/starter/$F"
+  done
   [[ -f "$WEEK_DIR/3-proyecto/starter/docker-compose.yml" ]] || cp "$REPO_ROOT/docker-compose.yml" "$WEEK_DIR/3-proyecto/starter/docker-compose.yml"
 
   # 4. Navigation links
@@ -132,7 +141,7 @@ for I in $(seq 1 $TOTAL); do
     [[ -f "$WEEK_DIR/README.md" ]] || cat > "$WEEK_DIR/README.md" << ENDOFREADME
 # Semana ${NUM} — ${TITLE}
 
-> **${PHASE}** | Semana ${I} de ${TOTAL} | ⏱️ 6 horas
+> **${PHASE}** | Semana ${I} de ${TOTAL} | ⏱️ 10 horas
 
 ## 🎯 Objetivos de aprendizaje
 
@@ -144,19 +153,19 @@ paquete Dart puro de su dominio único, directamente reutilizable como capa de n
 
 ## 📚 Requisitos previos
 
-- Semanas 1-9 completadas
+- Semanas 1-11 completadas
 
 ## 🗂️ Estructura de la semana
 
 | Carpeta       | Contenido            | Tiempo |
 | -------------- | --------------------- | ------ |
-| \`3-proyecto/\` | Consolidación final    | 6h     |
+| \`3-proyecto/\` | Consolidación final    | 10h    |
 
-## ⏱️ Distribución del tiempo (6 horas)
+## ⏱️ Distribución del tiempo (10 horas)
 
 | Actividad | Tiempo | Descripción                       |
 | --------- | ------ | ----------------------------------- |
-| Proyecto  | 6h     | Consolidación, pulido y defensa      |
+| Proyecto  | 10h    | Consolidación, pulido y defensa      |
 
 ## 📌 Entregables
 
@@ -173,7 +182,7 @@ ENDOFREADME
     [[ -f "$WEEK_DIR/README.md" ]] || cat > "$WEEK_DIR/README.md" << ENDOFREADME
 # Semana ${NUM} — ${TITLE}
 
-> **${PHASE}** | Semana ${I} de ${TOTAL} | ⏱️ 6 horas
+> **${PHASE}** | Semana ${I} de ${TOTAL} | ⏱️ 10 horas
 
 ## 🎯 Objetivos de aprendizaje
 
@@ -194,9 +203,9 @@ Al finalizar esta semana, el estudiante será capaz de:
 
 | Carpeta           | Contenido                    | Tiempo |
 | ----------------- | ---------------------------- | ------ |
-| \`1-teoria/\`       | Material teórico             | 2h     |
-| \`2-practicas/\`    | Ejercicios guiados           | 2h     |
-| \`3-proyecto/\`     | Proyecto integrador          | 2h     |
+| \`1-teoria/\`       | Material teórico             | 3h     |
+| \`2-practicas/\`    | Ejercicios guiados           | 4h     |
+| \`3-proyecto/\`     | Proyecto integrador          | 3h     |
 
 ## 📝 Contenidos
 
@@ -212,13 +221,13 @@ Al finalizar esta semana, el estudiante será capaz de:
 
 > 🚧 Por generar — usa el prompt \`nuevo-proyecto\`
 
-## ⏱️ Distribución del tiempo (6 horas)
+## ⏱️ Distribución del tiempo (10 horas)
 
 | Actividad  | Tiempo | Descripción                |
 | ---------- | ------ | --------------------------- |
-| Teoría     | 2h     | Lectura y ejemplos          |
-| Prácticas  | 2h     | Ejercicios guiados          |
-| Proyecto   | 2h     | Implementación propia       |
+| Teoría     | 3h     | Lectura y ejemplos          |
+| Prácticas  | 4h     | Ejercicios guiados          |
+| Proyecto   | 3h     | Implementación propia       |
 
 ## 📌 Entregables
 
@@ -281,7 +290,7 @@ Implementar los conceptos de **${TITLE}** aplicados a tu dominio asignado.
 
 ## 📋 Tu Dominio Asignado
 
-**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp, vía \`sena/eval-semanal\`]
+**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp]
 
 > 📌 Recuerda: tu implementación debe ser coherente con tu dominio.
 > No copies implementaciones de otros aprendices.
@@ -309,7 +318,7 @@ docker compose run --rm dart dart test
 
 ## 📊 Criterios de Evaluación
 
-Ver [../../rubrica-evaluacion.md](../../rubrica-evaluacion.md)
+Ver [../rubrica-evaluacion.md](../rubrica-evaluacion.md)
 ENDOFPROYECTO
 
   # 8. 5-glosario/README.md
@@ -322,12 +331,12 @@ Términos técnicos clave introducidos esta semana, ordenados alfabéticamente.
 
 ---
 
-> 📚 Glosario global del bootcamp: [docs/plan-estudios.md](../../docs/plan-estudios.md)
+> 📚 Glosario global del bootcamp: [docs/plan-estudios.md](../../../docs/plan-estudios.md)
 ENDOFGLOSARIO
 
 done
 
 echo ""
-echo "✅ Scaffold completo — 10 semanas generadas en bootcamp/"
+echo "✅ Scaffold completo — 12 semanas generadas en bootcamp/"
 echo ""
 ls "$BASE"

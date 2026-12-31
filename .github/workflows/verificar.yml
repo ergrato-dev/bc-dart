@@ -1,0 +1,39 @@
+name: Verificar contenido
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Principio de mínimo privilegio: solo lectura
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+        with:
+          sdk: 3.14.3
+
+      - name: Enlaces, SVG y normas
+        run: ./scripts/verificar-enlaces.sh
+
+      - name: Formato
+        run: |
+          dart pub get --enforce-lockfile
+          dart format --output=none --set-exit-if-changed bootcamp
+
+      # Las soluciones viven en el repo privado del instructor: aquí solo se prueban los starters.
+      - name: Prácticas y starters
+        run: |
+          for week in 01 02 03 04 05 06 07; do
+            echo "::group::Semana $week"
+            ./scripts/compilar-starters.sh "week-$week"
+            echo "::endgroup::"
+          done

@@ -1,7 +1,7 @@
-/// Ejercicio 02 — Getters, Setters y Miembros Estáticos
-/// Qué: practicar campos privados, getters, setters con validación y miembros estáticos.
-/// Para qué: encapsular estado y compartir datos/utilidades a nivel de clase.
-/// Impacto: sin esto expondrías estado interno sin control ni forma de validarlo.
+// Ejercicio 02 — Getters, Setters y Miembros Estáticos
+// Qué: practicar campos privados, getters, setters con validación y miembros estáticos.
+// Para qué: encapsular estado y compartir datos/utilidades a nivel de clase.
+// Impacto: sin esto expondrías estado interno sin control ni forma de validarlo.
 
 void main() {
   print('=== Ejercicio 02: Getters, Setters y Estáticos ===');

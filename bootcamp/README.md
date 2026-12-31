@@ -1,0 +1,41 @@
+# Índice de Semanas — Bootcamp Dart
+
+12 semanas · 10 h por semana · 120 horas: 3 h de teoría, 4 h de prácticas y 3 h de proyecto.
+
+✅ semana publicada · ⬜ pendiente, sin enlace hasta que se publique.
+
+### Fase 1 — Fundamentos del Lenguaje (S01-02, 20 h)
+
+| Semana | Tema | Dedicación | Estado |
+|:--:|---|---|:--:|
+| [01](week-01-fundamentos_dart_y_entorno/README.md) | [Fundamentos de Dart y Entorno](week-01-fundamentos_dart_y_entorno/README.md) | 10 h | ✅ |
+| [02](week-02-control_de_flujo_y_funciones/README.md) | [Control de Flujo y Funciones](week-02-control_de_flujo_y_funciones/README.md) | 10 h | ✅ |
+
+### Fase 2 — POO y Tipos Avanzados (S03-06, 40 h)
+
+| Semana | Tema | Dedicación | Estado |
+|:--:|---|---|:--:|
+| [03](week-03-colecciones_e_iterables/README.md) | [Colecciones e Iterables](week-03-colecciones_e_iterables/README.md) | 10 h | ✅ |
+| [04](week-04-poo_clases_y_constructores/README.md) | [POO: Clases y Constructores](week-04-poo_clases_y_constructores/README.md) | 6 h, en ampliación a 10 h | ✅ |
+| [05](week-05-herencia_mixins_y_extensiones/README.md) | [Herencia, Mixins y Extensiones](week-05-herencia_mixins_y_extensiones/README.md) | 6 h, en ampliación a 10 h | ✅ |
+| [06](week-06-genericos_y_pattern_matching/README.md) | [Genéricos y Pattern Matching](week-06-genericos_y_pattern_matching/README.md) | 6 h, en ampliación a 10 h | ✅ |
+
+### Fase 3 — Manejo de Errores y Asincronía (S07-09, 30 h)
+
+| Semana | Tema | Dedicación | Estado |
+|:--:|---|---|:--:|
+| [07](week-07-manejo_de_errores_y_excepciones/README.md) | [Manejo de Errores y Excepciones](week-07-manejo_de_errores_y_excepciones/README.md) | 6 h, en ampliación a 10 h | ✅ |
+| 08 | Asincronía: Futures y async/await | 10 h | ⬜ |
+| 09 | Streams e Isolates | 10 h | ⬜ |
+
+### Fase 4 — Herramientas y Proyecto Final (S10-12, 30 h)
+
+| Semana | Tema | Dedicación | Estado |
+|:--:|---|---|:--:|
+| 10 | Paquetes y Testing | 10 h | ⬜ |
+| 11 | JSON, Archivos y CLI | 10 h | ⬜ |
+| 12 | Proyecto Final: Arquitectura y Puente a Flutter | 10 h | ⬜ |
+
+La semana 12 dedica sus 10 horas al proyecto final.
+
+→ [README del bootcamp](../README.md) · [Plan de estudios](../docs/plan-estudios.md)

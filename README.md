@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey.svg" alt="License CC BY-NC-SA 4.0"></a>
-  <a href="#"><img src="https://img.shields.io/badge/semanas-10-yellow.svg" alt="10 Semanas"></a>
-  <a href="#"><img src="https://img.shields.io/badge/horas-60-orange.svg" alt="60 Horas"></a>
+  <a href="#"><img src="https://img.shields.io/badge/semanas-12-yellow.svg" alt="12 Semanas"></a>
+  <a href="#"><img src="https://img.shields.io/badge/horas-120-orange.svg" alt="120 Horas"></a>
   <a href="#"><img src="https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white" alt="Dart"></a>
 </p>
 
@@ -15,11 +15,11 @@
 
 ---
 
-> 🚧 **En construcción: 7 de 10 semanas publicadas.** Hoy están disponibles las semanas 01 a 07; el resto está pendiente y su temario puede cambiar.
+> 🚧 **En construcción: 7 de 12 semanas publicadas.** Hoy están disponibles las semanas 01 a 07. Las 01 a 03 ya tienen 10 horas de contenido; las 04 a 07 conservan 6 horas mientras se amplían. El resto está pendiente y su temario puede cambiar. Estado de cada semana en el [índice](bootcamp/README.md).
 
 ## 📋 Descripción
 
-Bootcamp intensivo de **10 semanas (~2.5 meses)** enfocado en **Dart puro** — el lenguaje, sin
+Bootcamp intensivo de **12 semanas (~3 meses)** enfocado en **Dart puro** — el lenguaje, sin
 ningún framework encima. Diseñado para llevar a desarrolladores con **experiencia previa en
 programación (POO, control de flujo, funciones) pero sin Dart** hasta un dominio profundo del
 lenguaje: null safety, colecciones, POO avanzada, genéricos, pattern matching, asincronía,
@@ -73,12 +73,12 @@ Este material se elaboró con asistencia de IA generativa. El autor del bootcamp
 
 |              Fase              | Semanas | Horas | Temas Principales                                                          |
 | :-----------------------------: | :-----: | :---: | --------------------------------------------------------------------------- |
-| **Fundamentos del Lenguaje**     |   1-2   |  12h  | Entorno/tooling, variables, null safety, control de flujo, funciones        |
-| **POO y Tipos Avanzados**        |   3-6   |  24h  | Colecciones, clases, herencia/mixins/extensiones, genéricos, pattern matching |
-| **Manejo de Errores y Asincronía** | 7-8  |  12h  | Excepciones, patrón Result, Future/async/await, Streams, isolates           |
-| **Herramientas y Proyecto Final**| 9-10    |  12h  | Testing, paquetes/pub, JSON, CLI apps, proyecto puente a bc-flutter          |
+| **Fundamentos del Lenguaje**     |   1-2   |  20h  | Entorno/tooling, variables, null safety, control de flujo, funciones        |
+| **POO y Tipos Avanzados**        |   3-6   |  40h  | Colecciones, clases, herencia/mixins/extensiones, genéricos, pattern matching |
+| **Manejo de Errores y Asincronía** | 7-9  |  30h  | Excepciones, patrón Result, Future/async/await, Streams, isolates           |
+| **Herramientas y Proyecto Final**| 10-12   |  30h  | Testing, paquetes/pub, JSON, CLI apps, proyecto puente a bc-flutter          |
 
-**Total: 10 semanas** | **60 horas** de formación intensiva
+**Total: 12 semanas** | **120 horas** de formación intensiva
 
 ---
 
@@ -101,7 +101,7 @@ bootcamp/week-XX-tema_principal/
 └── 5-glosario/               # Términos clave
 ```
 
-Ver el temario semana a semana completo en [docs/plan-estudios.md](docs/plan-estudios.md).
+Estado y enlaces de cada semana en [bootcamp/README.md](bootcamp/README.md). Temario completo en [docs/plan-estudios.md](docs/plan-estudios.md).
 
 ### 🔑 Componentes Clave
 
@@ -116,15 +116,15 @@ Ver el temario semana a semana completo en [docs/plan-estudios.md](docs/plan-est
 
 | Tecnología          | Uso                                  |
 | -------------------- | ------------------------------------- |
-| Dart (canal stable)   | Lenguaje único del curso (null safety)|
+| Dart 3.14.3           | Lenguaje único del curso (null safety)|
 | `test`                 | Testing unitario                     |
 | `args`                 | Parseo de argumentos de CLI          |
 | `path`                 | Manipulación de rutas multiplataforma|
 | `lints`                | Reglas de análisis estático          |
 | Docker / Docker Compose | Entorno reproducible (100% del flujo, sin limitación de GUI) |
-| GitHub Actions          | Auto-gestión de PRs externas       |
+| GitHub Actions          | Verificación del contenido y cierre de PRs externas |
 
-> Versiones exactas pineadas y calendario de auditoría en [docs/stack-versions.md](docs/stack-versions.md) — se fijan al iniciar cada cohorte para garantizar reproducibilidad.
+> Versiones exactas, fechas de publicación y calendario de auditoría en [docs/stack-versions.md](docs/stack-versions.md).
 
 **Entorno de desarrollo**: Docker (100% del flujo: run/analyze/test/build) **o** Dart SDK local — ambas rutas son igualmente válidas, ver [docs/setup/README.md](docs/setup/README.md).
 
@@ -136,7 +136,7 @@ Ver el temario semana a semana completo en [docs/plan-estudios.md](docs/plan-est
 
 ### Prerrequisitos
 
-- **Dart SDK** (canal stable) **o** **Docker 27+** + **Docker Compose 2.31+** (ver [docs/setup/README.md](docs/setup/README.md) para elegir)
+- **Dart SDK** 3.12 o superior **o** **Docker 27+** + **Docker Compose 2.31+** (ver [docs/setup/README.md](docs/setup/README.md) para elegir)
 - **Git** para control de versiones
 - **VS Code** (recomendado) con extensiones incluidas
 - Conocimientos básicos de programación orientada a objetos (no requiere Dart previo)
@@ -195,11 +195,13 @@ Ver [docs/setup/README.md](docs/setup/README.md) para el flujo completo.
 - 👥 **Code Review entre pares**
 - 🎮 **Live Coding**
 
-### Distribución del Tiempo (6h/semana)
+### Distribución del Tiempo (10h/semana)
 
-- **Teoría**: 2 horas
-- **Prácticas**: 2 horas
-- **Proyecto**: 2 horas
+- **Teoría**: 3 horas
+- **Prácticas**: 4 horas
+- **Proyecto**: 3 horas
+
+La semana 12 dedica sus 10 horas al proyecto final.
 
 ### Evaluación
 
@@ -216,10 +218,8 @@ Cada semana incluye tres tipos de evidencias:
 ## 🏛️ Política de Dominios Únicos (Anticopia)
 
 Cada aprendiz recibe un **dominio único asignado por el instructor** desde la primera clase, que
-usa en todos los proyectos del bootcamp. Los dominios **no se definen en este repo**: se asignan
-y trackean con la app `sena/eval-semanal` sobre el catálogo compartido
-`bc-sql/scripts/assign_domains.py` (150 dominios, 15 reservados para ejemplos). El dominio
-canónico usado en toda la teoría/ejemplos de este repo es **Biblioteca** — nunca asignado a un
+usa en todos los proyectos del bootcamp. Los dominios **no se definen en este repo**: el instructor asigna
+el de cada aprendiz. El dominio canónico usado en toda la teoría/ejemplos de este repo es **Biblioteca** — nunca asignado a un
 estudiante.
 
 **Objetivo:**
@@ -231,7 +231,7 @@ estudiante.
 
 **Responsabilidades del instructor:**
 
-1. Asignar un dominio único a cada aprendiz al inicio (vía `sena/eval-semanal`)
+1. Asignar un dominio único a cada aprendiz al inicio
 2. Mantener registro de dominios asignados
 3. No repetir dominios en el mismo grupo
 4. Validar coherencia con el dominio en evaluaciones
@@ -240,7 +240,6 @@ estudiante.
 
 ## 📞 Soporte
 
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/ergrato-dev/bc-dart/discussions)
 - 🐛 **Issues**: [GitHub Issues](https://github.com/ergrato-dev/bc-dart/issues)
 
 ---
@@ -289,7 +288,7 @@ Ver el archivo [LICENSE](LICENSE) para el texto completo.
 
 <p align="center">
   <strong>🎓 Bootcamp Dart - Zero to Hero</strong><br>
-  <em>De cero conocimiento de Dart a dominio profundo del lenguaje en 2.5 meses</em>
+  <em>De cero conocimiento de Dart a dominio profundo del lenguaje en 3 meses</em>
 </p>
 
 <p align="center">

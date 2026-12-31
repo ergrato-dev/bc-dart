@@ -1,5 +1,5 @@
 ---
-description: "Crea la estructura completa de una semana del bootcamp: carpetas, README, rúbrica, teoría placeholder, prácticas placeholder, proyecto starter/solution y glosario. Usar cuando se vaya a comenzar una nueva semana."
+description: "Crea la estructura completa de una semana del bootcamp: carpetas, README, rúbrica, teoría placeholder, prácticas placeholder, proyecto starter y glosario. Usar cuando se vaya a comenzar una nueva semana."
 name: "Nueva semana"
 argument-hint: "Número de semana (ej: 05), nombre del tema (ej: genericos_y_pattern_matching), objetivos de aprendizaje y conceptos clave que se enseñan"
 mode: "agent"
@@ -36,8 +36,8 @@ bootcamp/week-XX-tema_principal/
     └── README.md
 ```
 
-> ⚠️ La carpeta `3-proyecto/solution/` está en `.gitignore`. NO la crees.
-> Semana 10 (proyecto final) es la única excepción sin `1-teoria/`/`2-practicas/`/`0-assets/`/`4-recursos/`.
+> ⚠️ NO crees `3-proyecto/solution/`: la solución va al repo privado `bc-instructor`.
+> Semana 12 (proyecto final) es la única excepción sin `1-teoria/`/`2-practicas/`/`0-assets/`/`4-recursos/`.
 
 ## Convenciones obligatorias
 
@@ -46,9 +46,9 @@ bootcamp/week-XX-tema_principal/
 - **Dart**: null safety estricto, `const`/`final` siempre que se pueda, sin `dynamic`
 - **Sin Flutter**: ningún import de `package:flutter/...` en ningún archivo de este repo
 - **dart pub**: SOLO este, versiones exactas para paquetes core del curso
-- **Docker**: `3-proyecto/starter/` incluye `Dockerfile` + `docker-compose.yml` (imagen `dart:stable`)
+- **Docker**: `3-proyecto/starter/` incluye `Dockerfile` + `docker-compose.yml` (imagen fijada por versión y digest, copia el de la raíz)
 - **Ejercicios**: patrón uncomment (código comentado para descomentar), SIN TODOs
-- **Proyectos**: TODOs genéricos adaptables al dominio asignado al aprendiz
+- **Proyectos**: firmas con `UnimplementedError` y tests dados, adaptables al dominio
 - **Teoría**: ~150 líneas por archivo, máx 200 — dividir si es necesario
 - **SVGs**: dark theme (`#0d1117`), sin degradés, fuente sans-serif
 
@@ -76,9 +76,9 @@ Al finalizar esta semana, el estudiante será capaz de:
 
 | Carpeta        | Contenido           | Tiempo |
 | -------------- | ------------------- | ------ |
-| `1-teoria/`    | ...                 | 2h     |
-| `2-practicas/` | ...                 | 2h     |
-| `3-proyecto/`  | Proyecto integrador | 2h     |
+| `1-teoria/`    | ...                 | 3h     |
+| `2-practicas/` | ...                 | 4h     |
+| `3-proyecto/`  | Proyecto integrador | 3h     |
 
 ## 📝 Contenidos
 
@@ -92,13 +92,13 @@ Al finalizar esta semana, el estudiante será capaz de:
 - [Ejercicio 01](2-practicas/ejercicio-01/README.md)
 - ...
 
-## ⏱️ Distribución del tiempo (6 horas)
+## ⏱️ Distribución del tiempo (10 horas)
 
 | Actividad | Tiempo | Descripción           |
 | --------- | ------ | ---------------------- |
-| Teoría    | 2h     | Lectura y ejemplos     |
-| Prácticas | 2h     | Ejercicios guiados     |
-| Proyecto  | 2h     | Implementación propia  |
+| Teoría    | 3h     | Lectura y ejemplos     |
+| Prácticas | 4h     | Ejercicios guiados     |
+| Proyecto  | 3h     | Implementación propia  |
 
 ## 📌 Entregables
 
@@ -171,10 +171,10 @@ Términos técnicos clave introducidos esta semana, ordenados alfabéticamente.
 4. Crear archivos placeholder en `1-teoria/` (un archivo .md por concepto principal)
 5. Crear `2-practicas/ejercicio-01/` con README y `starter/bin/main.dart` usando patrón uncomment
 6. Crear `3-proyecto/README.md` con instrucciones genéricas adaptables a dominios
-7. Crear `3-proyecto/starter/` con estructura Dart básica, `Dockerfile`/`docker-compose.yml` y TODOs genéricos
+7. Crear `3-proyecto/starter/` con estructura Dart básica, `Dockerfile`/`docker-compose.yml` `analysis_options.yaml`, firmas con `UnimplementedError` y tests
 8. Crear `5-glosario/README.md` con los términos clave del tema
 9. Crear `0-assets/.gitkeep` para que la carpeta quede trackeada por git mientras esté vacía
-10. NO crear la carpeta `solution/` — está en `.gitignore`
+10. NO crear la carpeta `solution/` — la solución va a `bc-instructor/bc-dart/`
 11. **Al terminar la semana** (cuando cada carpeta ya tenga contenido real): eliminar el
     `.gitkeep` de toda carpeta que ya no esté vacía (`0-assets/`, `1-teoria/`,
     `4-recursos/{ebooks-free,videografia,webgrafia}/`, etc.). `.gitkeep` es solo un placeholder
