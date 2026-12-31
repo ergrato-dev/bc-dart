@@ -32,7 +32,7 @@ jobs:
       # Las soluciones viven en el repo privado del instructor: aquí solo se prueban los starters.
       - name: Prácticas y starters
         run: |
-          for week in 01 02 03 04 05 06 07 08 09; do
+          for week in 01 02 03 04 05 06 07 08 09 10; do
             echo "::group::Semana $week"
             ./scripts/compilar-starters.sh "week-$week"
             echo "::endgroup::"

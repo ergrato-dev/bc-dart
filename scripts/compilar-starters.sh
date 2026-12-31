@@ -30,8 +30,14 @@ for practice in "$dir"/2-practicas/*/starter; do
   quiet dart analyze || { echo "❌ $name: no analiza limpia tal cual"; fail=1; continue; }
   # Descomenta el código: deja solo separadores, títulos de paso e instrucciones.
   # La cabecera (hasta la primera línea vacía) no se toca.
-  sed -i -E '1,/^$/!{/^ *\/\/ (=====|PASO|Descomenta|✗)/!s#^( *)// ?([^/]|$)#\1\2#}' main.dart
-  if quiet dart analyze --no-fatal-warnings && quiet dart run --enable-asserts main.dart; then
+  find . -name '*.dart' -not -path './.dart_tool/*' -exec \
+    sed -i -E '1,/^$/!{/^ *\/\/ (=====|PASO|Descomenta|✗)/!s#^( *)// ?([^/]|$)#\1\2#}' {} +
+  # Si la práctica trae un defecto que el aprendiz corrige, aplica aquí su corrección.
+  [[ -f "$root/scripts/correcciones/$(basename "$dir")-$name.sed" ]] &&
+    find lib -name '*.dart' -exec sed -i -E -f "$root/scripts/correcciones/$(basename "$dir")-$name.sed" {} +
+  if quiet dart analyze --no-fatal-warnings &&
+    { [[ ! -f main.dart ]] || quiet dart run --enable-asserts main.dart; } &&
+    { [[ ! -d test ]] || quiet dart test; }; then
     echo "✅ $name"
   else
     echo "❌ $name: descomentada no funciona"; fail=1

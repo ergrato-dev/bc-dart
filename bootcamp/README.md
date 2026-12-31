@@ -32,7 +32,7 @@
 
 | Semana | Tema | Dedicación | Estado |
 |:--:|---|---|:--:|
-| 10 | Paquetes y Testing | 10 h | ⬜ |
+| [10](week-10-paquetes_y_testing/README.md) | [Paquetes y Testing](week-10-paquetes_y_testing/README.md) | 10 h | ✅ |
 | 11 | JSON, Archivos y CLI | 10 h | ⬜ |
 | 12 | Proyecto Final: Arquitectura y Puente a Flutter | 10 h | ⬜ |
 

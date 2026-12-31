@@ -15,7 +15,7 @@
 
 ---
 
-> 🚧 **Under construction: 9 of 12 weeks published.** Weeks 01 to 09 are available today. Each one holds 10 hours of content. The rest are pending and their syllabus may change. See the [week index](bootcamp/README.md) (in Spanish).
+> 🚧 **Under construction: 10 of 12 weeks published.** Weeks 01 to 10 are available today. Each one holds 10 hours of content. The rest are pending and their syllabus may change. See the [week index](bootcamp/README.md) (in Spanish).
 
 ## 📋 Description
 
