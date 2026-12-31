@@ -26,7 +26,7 @@
 |:--:|---|---|:--:|
 | [07](week-07-manejo_de_errores_y_excepciones/README.md) | [Manejo de Errores y Excepciones](week-07-manejo_de_errores_y_excepciones/README.md) | 10 h | ✅ |
 | [08](week-08-asincronia_futures_y_async_await/README.md) | [Asincronía: Futures y async/await](week-08-asincronia_futures_y_async_await/README.md) | 10 h | ✅ |
-| 09 | Streams e Isolates | 10 h | ⬜ |
+| [09](week-09-streams_e_isolates/README.md) | [Streams e Isolates](week-09-streams_e_isolates/README.md) | 10 h | ✅ |
 
 ### Fase 4 — Herramientas y Proyecto Final (S10-12, 30 h)
 
