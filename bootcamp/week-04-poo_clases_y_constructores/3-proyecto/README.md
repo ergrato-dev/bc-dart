@@ -1,8 +1,7 @@
 # Proyecto Semana 04 — Catálogo de Objetos con Clases
 
-> Un programa Dart que modela tu dominio con una clase `Item` (constructores normal, nombrado y
-> factory, getter/setter validado, campo estático) y un `ItemRepository` que la gestiona
-> reutilizando `where`/`fold` de la semana 3.
+> Un programa Dart que modela tu dominio con una clase `Item` (constructores, setter validado, igualdad por
+> `id` y campo estático), un `enum` con datos y un `ItemRepository` que no acepta duplicados.
 
 <!-- uso-ia:inicio -->
 > [!IMPORTANT]
@@ -12,9 +11,8 @@
 
 ## 🎯 Objetivo
 
-Diseñar tu primera clase de dominio con los cuatro tipos de constructor que aplican (normal,
-nombrado, factory), un campo privado con getter/setter validado, y un campo estático — y
-gestionar una colección de instancias con una clase repositorio.
+Diseñar tu primera clase de dominio: tres formas de construirla, un campo privado que nunca queda en un estado
+inválido e igualdad por identificador. Un `enum` clasifica los elementos y un repositorio los gestiona.
 
 ## 📋 Tu Dominio Asignado
 
@@ -25,31 +23,47 @@ gestionar una colección de instancias con una clase repositorio.
 
 ## ✅ Requisitos Funcionales (Adaptables a tu dominio)
 
-1. Clase `Item` en `lib/models/item.dart`:
-   - Constructor normal con `id`, `name` y `stock` inicial
-   - Constructor **nombrado** `Item.outOfStock(id, name)` que crea la instancia con `stock` en 0
-   - Constructor **factory** `Item.fromRecord(Map<String, String> record)` que parsea un `Map`
-     (como los de la semana 3) hacia una instancia válida
-   - Campo privado `_stock` con **getter** público y **setter** que rechace valores negativos
-     (lanzando `ArgumentError`)
-   - Campo **estático** `Item.totalCreated`, incrementado en el cuerpo de cada constructor
-   - `toString()` sobrescrito con una representación legible
-2. Clase `ItemRepository` en `lib/repository/item_repository.dart`:
-   - Una `List<Item>` interna con un método `add(Item item)`
-   - `List<Item> availableItems()` — usa `.where` sobre `stock > 0`
-   - `int totalStock()` — usa `.fold` para sumar el `stock` de todos los items
-3. `bin/main.dart` que construya un repositorio con al menos 4 items usando **al menos dos
-   constructores distintos**, e imprima un reporte con los disponibles, el stock total y
-   `Item.totalCreated`
+Los pasos 1 a 12 están en `lib/`, con su firma y su documentación. El 13 va en `bin/main.dart`.
+
+**`lib/models/item_category.dart`**
+
+1. `label`: texto visible de cada categoría. Reemplaza el getter por un campo con constructor `const`
+2. `ItemCategory.parse(raw)`: texto a categoría, con `general` como valor por defecto
+
+**`lib/models/item.dart`**
+
+3. Constructor normal: guarda `stock` en un campo privado, rechaza negativos con `ArgumentError` y suma 1 a
+   `totalCreated`
+4. Constructor **nombrado** `Item.outOfStock(id, name)`: empieza en 0 y cuenta una sola vez
+5. Constructor **factory** `Item.fromRecord(record)`: valida y convierte un `Map` como los de la semana 3
+6. **Getter** y **setter** de `stock`: el setter rechaza negativos y conserva el valor anterior
+7. `==` y `hashCode` por `id`
+8. `toString()` con nombre, categoría y existencias
+
+**`lib/repository/item_repository.dart`**
+
+9. `add(item)`: devuelve `false` y no agrega si ya había un elemento igual
+10. `availableItems()`: elementos con existencias, con `where`
+11. `totalStock()`: suma con `fold`
+12. `countByCategory()`: cantidad por categoría, también las que tienen 0
+
+**`bin/main.dart`**
+
+13. Un reporte con al menos 4 elementos creados con los tres constructores, un intento de duplicado, los
+    disponibles, las existencias, el conteo por categoría y `Item.totalCreated`
+
+> 🧪 `test/` trae los tests ya escritos: fallan al empezar y pasan cuando completas cada paso. Puedes leerlos
+> para saber qué se espera. Escribirás los tuyos en la semana 10. No los modifiques: se evalúa con los
+> originales.
 
 ## 💡 Ejemplos de Adaptación por Dominio
 
-| Dominio             | Entidad (`Item`) | `stock` representa           |
-| --------------------- | ------------------ | ------------------------------- |
-| 📖 Biblioteca (ej.)   | `Book`              | copias disponibles              |
-| 💊 Farmacia           | `Medication`        | unidades en inventario          |
-| 🏋️ Gimnasio           | `MembershipPlan`    | cupos disponibles este mes      |
-| 🍽️ Restaurante        | `MenuItem`          | porciones disponibles hoy       |
+| Dominio             | `Item` representa | `stock` representa       | `featured` representa  |
+| --------------------- | ------------------ | --------------------------- | -------------------------- |
+| 📖 Biblioteca (ej.)   | Libro               | copias disponibles          | destacado del mes          |
+| 💊 Farmacia           | Medicamento         | unidades en inventario      | requiere fórmula           |
+| 🏋️ Gimnasio           | Plan de membresía   | cupos de este mes           | plan premium               |
+| 🍽️ Restaurante        | Platillo            | porciones de hoy            | recomendado del chef       |
 
 ## 🚀 Cómo ejecutar
 
@@ -57,19 +71,21 @@ gestionar una colección de instancias con una clase repositorio.
 cd starter
 dart pub get
 dart run bin/main.dart
+dart test
 ```
 
 ## 🐳 Validar con Docker
 
 ```bash
 docker compose run --rm dart dart analyze
+docker compose run --rm dart dart test
 ```
 
 ## 🛠️ Entregables
 
-1. `starter/lib/models/item.dart` y `starter/lib/repository/item_repository.dart` completos
-2. `starter/bin/main.dart` ejecutable con `dart run` sin errores ni excepciones
-3. `dart analyze` sin errores
+1. Los tres archivos de `starter/lib/` completos
+2. `starter/bin/main.dart` ejecutable con `dart run bin/main.dart` sin errores ni excepciones
+3. `dart analyze` sin errores y `dart test` en verde
 4. README de este proyecto actualizado con una línea describiendo tu dominio
 
 ## 📊 Criterios de Evaluación

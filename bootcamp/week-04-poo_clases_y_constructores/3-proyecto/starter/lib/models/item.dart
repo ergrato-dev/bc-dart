@@ -1,62 +1,51 @@
-// ============================================
-// MODEL: Item
-// Entidad principal del dominio
-// ============================================
+import 'item_category.dart';
 
 // NOTA PARA EL APRENDIZ:
-// Adapta el nombre de la clase y sus campos a tu dominio asignado.
-// Ejemplos de nombre de clase y de qué representa `stock`:
-// - Biblioteca: Book, stock = copias disponibles
-// - Farmacia: Medication, stock = unidades en inventario
-// - Gimnasio: MembershipPlan, stock = cupos disponibles este mes
+// Reemplaza cada UnimplementedError por tu implementación y adapta los datos a tu dominio.
+// No cambies los nombres ni los parámetros: los tests los usan.
 
-// TODO: declara la clase (ej. `class Book {`), con:
-//   - constructor normal: recibe id, name y un stock inicial
-//   - constructor nombrado `Item.outOfStock(id, name)`: crea la instancia con stock 0
-//   - constructor factory `Item.fromRecord(Map<String, String> record)`: parsea un Map
-//     (usa `int.tryParse(record['stock'] ?? '') ?? 0` para el stock)
-//   - campo privado `_stock`, expuesto con getter público
-//   - setter que lance `ArgumentError` si el valor es negativo
-//   - campo estático `totalCreated`, incrementado en el cuerpo de cada constructor
-//   - `toString()` sobrescrito
-//
-// class Item {
-//   Item(this.id, this.name, int initialStock) : _stock = initialStock {
-//     Item.totalCreated++;
-//   }
-//
-//   Item.outOfStock(this.id, this.name) : _stock = 0 {
-//     Item.totalCreated++;
-//   }
-//
-//   Item._(this.id, this.name, int initialStock) : _stock = initialStock {
-//     Item.totalCreated++;
-//   }
-//
-//   factory Item.fromRecord(Map<String, String> record) {
-//     final stock = int.tryParse(record['stock'] ?? '') ?? 0;
-//     return Item._(
-//       record['id'] ?? '',
-//       record['name'] ?? 'Sin nombre',
-//       stock,
-//     );
-//   }
-//
-//   final String id;
-//   final String name;
-//   int _stock;
-//
-//   int get stock => _stock;
-//
-//   set stock(int value) {
-//     if (value < 0) {
-//       throw ArgumentError('stock no puede ser negativo: $value');
-//     }
-//     _stock = value;
-//   }
-//
-//   static int totalCreated = 0;
-//
-//   @override
-//   String toString() => '$name (id: $id) — stock: $_stock';
-// }
+/// Elemento de tu dominio. Dos elementos son iguales si tienen el mismo [id].
+class Item {
+  /// Paso 3. Guarda [initialStock] en un campo privado y suma 1 a [totalCreated].
+  ///
+  /// Lanza [ArgumentError] si [initialStock] es negativo.
+  Item(this.id, this.name, int initialStock, {this.category = ItemCategory.general}) {
+    throw UnimplementedError('Paso 3');
+  }
+
+  /// Paso 4. Elemento sin existencias. Debe contar una sola vez en [totalCreated].
+  Item.outOfStock(this.id, this.name) : category = ItemCategory.general {
+    throw UnimplementedError('Paso 4');
+  }
+
+  /// Paso 5. Construye desde un Map con las claves 'id', 'name', 'stock' y 'category'.
+  ///
+  /// Sin 'name' usa 'Sin nombre'. Si 'stock' falta o no es un entero, usa 0.
+  /// Lanza [ArgumentError] si 'id' falta o está vacío.
+  factory Item.fromRecord(Map<String, String> record) => throw UnimplementedError('Paso 5');
+
+  final String id;
+  final String name;
+  final ItemCategory category;
+
+  /// Instancias creadas con cualquiera de los constructores.
+  static int totalCreated = 0;
+
+  /// Paso 6. Existencias actuales.
+  int get stock => throw UnimplementedError('Paso 6');
+
+  /// Paso 6. Lanza [ArgumentError] si [value] es negativo y conserva el valor anterior.
+  set stock(int value) => throw UnimplementedError('Paso 6');
+
+  /// Paso 7. Igualdad por [id].
+  @override
+  bool operator ==(Object other) => throw UnimplementedError('Paso 7');
+
+  /// Paso 7. Coherente con `==`.
+  @override
+  int get hashCode => throw UnimplementedError('Paso 7');
+
+  /// Paso 8. Una línea legible con nombre, categoría y existencias.
+  @override
+  String toString() => throw UnimplementedError('Paso 8');
+}

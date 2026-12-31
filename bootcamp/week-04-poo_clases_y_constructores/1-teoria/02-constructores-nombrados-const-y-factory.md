@@ -43,7 +43,7 @@ campos `final` antes de que el cuerpo del constructor (si existiera) se ejecute.
 > legible el sitio de la llamada — `Book.outOfStock(...)` es más claro que adivinar qué hace un
 > constructor sobrecargado con argumentos parecidos.
 
-### 2. Constructor const — instancias inmutables, comparadas por valor
+### 2. Constructor const — instancias inmutables y canónicas
 
 ```dart
 class Genre {
@@ -64,7 +64,9 @@ void main() {
 Para que una clase tenga un constructor `const`, **todos** sus campos deben ser `final` (la
 instancia entera debe ser inmutable). El compilador puede entonces **reutilizar la misma
 instancia** en memoria para dos valores `const` idénticos — útil para catálogos de valores fijos
-(géneros, categorías, configuraciones) que nunca cambian en runtime.
+(géneros, categorías, configuraciones) que nunca cambian en runtime. Se llama **canonicalización**: no se
+comparan los valores, es literalmente el mismo objeto. La igualdad por valor se define aparte, en el
+[archivo 5](05-igualdad-y-hashcode.md).
 
 > ⚠️ Un constructor `const` no obliga a que cada instancia se cree con `const` — `Genre('FIC',
 > 'Ficción')` sin la palabra `const` también es válido, solo que no obtiene la deduplicación en
@@ -110,6 +112,33 @@ de construir el objeto sea a través del `factory`, donde ocurre la validación.
 - **Factory**: cuando necesitas lógica antes de construir (parsing, validación, caché,
   decidir la subclase concreta)
 
+### 5. Sintaxis reciente que vas a encontrar
+
+**Parámetros nombrados privados (Dart 3.12).** Un parámetro nombrado puede inicializar un campo privado. Quien
+llama usa el nombre sin guion bajo:
+
+```dart
+class Book {
+  Book(this.title, {required this._copies});
+
+  final String title;
+  final int _copies;
+
+  bool get isAvailable => _copies > 0;
+}
+
+void main() {
+  print(Book('Dune', copies: 2).isAvailable); // true
+}
+```
+
+**Constructores primarios (Dart 3.13).** Declaran campos y constructor en la cabecera. Este curso fija
+`sdk: ^3.12.0`, así que aquí no compilan; reconócelos al leer código ajeno:
+
+```dart
+class Point(final int x, final int y);
+```
+
 ## ⚠️ Errores Comunes
 
 - Intentar un constructor `const` con un campo mutable (no `final`) — error de compilación
@@ -124,6 +153,7 @@ de construir el objeto sea a través del `factory`, donde ocurre la validación.
 - [dart.dev — Constructors: Named constructors](https://dart.dev/language/constructors#named-constructors)
 - [dart.dev — Constructors: Constant constructors](https://dart.dev/language/constructors#constant-constructors)
 - [dart.dev — Constructors: Factory constructors](https://dart.dev/language/constructors#factory-constructors)
+- [dart.dev — Primary constructors](https://dart.dev/language/primary-constructors)
 
 ## ✅ Checklist de Verificación
 
