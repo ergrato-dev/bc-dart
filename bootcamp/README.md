@@ -2,8 +2,6 @@
 
 12 semanas · 10 h por semana · 120 horas: 3 h de teoría, 4 h de prácticas y 3 h de proyecto.
 
-✅ semana publicada · ⬜ pendiente, sin enlace hasta que se publique.
-
 ### Fase 1 — Fundamentos del Lenguaje (S01-02, 20 h)
 
 | Semana | Tema | Dedicación | Estado |
@@ -34,7 +32,7 @@
 |:--:|---|---|:--:|
 | [10](week-10-paquetes_y_testing/README.md) | [Paquetes y Testing](week-10-paquetes_y_testing/README.md) | 10 h | ✅ |
 | [11](week-11-json_archivos_y_cli/README.md) | [JSON, Archivos y CLI](week-11-json_archivos_y_cli/README.md) | 10 h | ✅ |
-| 12 | Proyecto Final: Arquitectura y Puente a Flutter | 10 h | ⬜ |
+| [12](week-12-proyecto_final_arquitectura_y_puente_a_flutter/README.md) | [Proyecto Final: Arquitectura y Puente a Flutter](week-12-proyecto_final_arquitectura_y_puente_a_flutter/README.md) | 10 h | ✅ |
 
 La semana 12 dedica sus 10 horas al proyecto final.
 

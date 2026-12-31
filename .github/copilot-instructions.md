@@ -53,7 +53,7 @@ bootcamp/week-XX-tema_principal/
 ```
 
 Semana 12 (final) es la única excepción: solo `README.md` + `rubrica-evaluacion.md` +
-`3-proyecto/` + `5-glosario/` (sin `0-assets/1-teoria/2-practicas/4-recursos`).
+`3-proyecto/` (con su diagrama `capas.svg`) + `5-glosario/` (sin `0-assets/1-teoria/2-practicas/4-recursos`).
 
 ### 📁 Carpetas Raíz
 

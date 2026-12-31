@@ -15,8 +15,6 @@
 
 ---
 
-> 🚧 **En construcción: 11 de 12 semanas publicadas.** Hoy están disponibles las semanas 01 a 11. Cada una tiene 10 horas de contenido. El resto está pendiente y su temario puede cambiar. Estado de cada semana en el [índice](bootcamp/README.md).
-
 ## 📋 Descripción
 
 Bootcamp intensivo de **12 semanas (~3 meses)** enfocado en **Dart puro** — el lenguaje, sin

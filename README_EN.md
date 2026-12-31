@@ -15,8 +15,6 @@
 
 ---
 
-> 🚧 **Under construction: 11 of 12 weeks published.** Weeks 01 to 11 are available today. Each one holds 10 hours of content. The rest are pending and their syllabus may change. See the [week index](bootcamp/README.md) (in Spanish).
-
 ## 📋 Description
 
 Intensive **12-week (~3 months)** bootcamp focused on **pure Dart** — the language, with no
