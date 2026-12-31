@@ -73,9 +73,21 @@ print(catalog); // [1984]
 ```
 
 `...?` es la combinación de spread con null safety: si la colección de origen es `null`, el
-spread simplemente no aporta elementos, en vez de lanzar una excepción.
+spread simplemente no aporta elementos.
 
-### 5. Ejemplo aplicado al dominio del curso (Biblioteca) — combinando las tres
+### 5. Elemento null-aware (`?valor`) — agregar solo si no es `null`
+
+```dart
+String? subtitle;
+
+final header = ['Catálogo', ?subtitle, 'Biblioteca'];
+print(header); // [Catálogo, Biblioteca]
+```
+
+`...?` trabaja con una colección entera; `?valor`, con **un** elemento. Reemplaza a
+`if (subtitle != null) subtitle`. Existe desde Dart 3.8.
+
+### 6. Ejemplo aplicado al dominio del curso (Biblioteca) — combinando las tres
 
 ```dart
 void main() {
@@ -96,8 +108,7 @@ void main() {
 
 ## ⚠️ Errores Comunes
 
-- Usar `...` sobre una colección que puede ser `null` — lanza excepción en runtime; en ese caso
-  usa siempre `...?`
+- Usar `...` sobre una colección que puede ser `null` — no compila; en ese caso usa `...?`
 - Olvidar que el resultado de collection-if/for es **posicional**: el orden en el literal define
   dónde se insertan los elementos generados
 - Mezclar tipos incompatibles al hacer spread de dos colecciones con genéricos distintos sin que
@@ -114,4 +125,4 @@ Antes de continuar a las prácticas, verifica que entiendes:
 
 - [ ] Cómo incluir un elemento condicionalmente con collection-if
 - [ ] Cómo generar varios elementos con collection-for
-- [ ] La diferencia entre `...` y `...?`
+- [ ] La diferencia entre `...`, `...?` y `?valor`

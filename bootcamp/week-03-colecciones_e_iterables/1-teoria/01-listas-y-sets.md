@@ -49,7 +49,7 @@ const fixedList = [1, 2, 3];
 sigue siendo mutable. `const` congela también el contenido — útil para catálogos fijos que nunca
 cambian en runtime.
 
-### 3. `Set` — colección sin duplicados, sin orden garantizado
+### 3. `Set` — colección sin duplicados
 
 ```dart
 final activeGenres = <String>{'Ficción', 'Ensayo'};
@@ -64,6 +64,9 @@ print(activeGenres.contains('Ensayo')); // true
 Un `Set` garantiza que cada elemento aparece **una sola vez** — agregar un valor ya existente no
 hace nada. Es la estructura idónea cuando la unicidad es la regla de negocio (ej. géneros
 únicos que tiene un autor, IDs sin repetir).
+
+El `Set` que crea un literal `{}` recorre sus elementos en el **orden en que los agregaste**, pero no
+tiene índice: `activeGenres[0]` no compila. `HashSet`, de `dart:collection`, sí tiene orden impredecible.
 
 > ⚠️ **Nota del analyzer**: si escribes el duplicado directamente en el literal (ej.
 > `{'Ficción', 'Ensayo', 'Ficción'}`), el analyzer lo marca con la advertencia

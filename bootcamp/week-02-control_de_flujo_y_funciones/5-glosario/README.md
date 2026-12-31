@@ -9,6 +9,8 @@ equivale a `{ return expresión; }`.
 
 ## B
 
+**Biblioteca**: unidad de código que se importa. Cada archivo `.dart` es una.
+
 **`break`**: sentencia que termina un bucle o un `case` de `switch` statement por completo.
 
 ## C
@@ -20,6 +22,10 @@ creada) y las conserva vivas después de que ese entorno termine de ejecutarse.
 
 **`continue`**: sentencia que salta el resto del cuerpo de la iteración actual y pasa a la
 siguiente vuelta del bucle.
+
+## D
+
+**Doc comment (`///`)**: comentario de documentación que leen el editor y `dart doc`.
 
 ## E
 
@@ -41,12 +47,18 @@ función.
 **Función-fábrica**: función que retorna otra función (típicamente un closure) configurada con
 los parámetros que recibió.
 
+## I
+
+**`import`**: directiva que hace visibles los nombres públicos de otra biblioteca.
+
 ## O
 
 **Operador ternario (`? :`)**: expresión condicional corta, equivalente a un `if`/`else` que
 retorna un valor: `condicion ? valorSiTrue : valorSiFalse`.
 
 ## P
+
+**Privado (`_`)**: nombre que empieza por guion bajo y solo es visible en su archivo.
 
 **Parámetro nombrado (`{}`)**: parámetro que se pasa como `nombre: valor`, en cualquier orden.
 Requiere `required` si no tiene valor por defecto.

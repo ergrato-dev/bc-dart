@@ -1,7 +1,7 @@
-/// Ejercicio 02 — Funciones y Closures
-/// Qué: practicar parámetros posicionales/opcionales/nombrados, arrow functions y closures.
-/// Para qué: son la forma idiomática de estructurar lógica reutilizable en Dart.
-/// Impacto: sin esto no puedes escribir funciones flexibles ni entender callbacks.
+// Ejercicio 02 — Funciones y Closures
+// Qué: practicar parámetros posicionales/opcionales/nombrados, arrow functions y closures.
+// Para qué: son la forma idiomática de estructurar lógica reutilizable en Dart.
+// Impacto: sin esto no puedes escribir funciones flexibles ni entender callbacks.
 
 void main() {
   print('=== Ejercicio 02: Funciones y Closures ===');
@@ -58,7 +58,7 @@ void main() {
 // String formatFee(double fee) => '\$${fee.toStringAsFixed(2)}';
 
 // PASO 5: descomenta esta función-fábrica junto con las llamadas arriba.
-// Function makeCounter() {
+// int Function() makeCounter() {
 //   var count = 0;
 //   return () {
 //     count++;

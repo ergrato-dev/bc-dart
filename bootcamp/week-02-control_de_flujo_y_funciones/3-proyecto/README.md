@@ -23,13 +23,14 @@ eventos con datos distintos.
 
 ## 📋 Tu Dominio Asignado
 
-**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp, vía
-`sena/eval-semanal`]
+**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp]
 
 > 📌 Recuerda: tu implementación debe ser coherente con tu dominio.
 > No copies implementaciones de otros aprendices.
 
 ## ✅ Requisitos Funcionales (Adaptables a tu dominio)
+
+Los requisitos 1 a 4 van en `lib/batch_report.dart`; el 5, en `bin/main.dart`, que importa ese archivo.
 
 1. Una función `String eventName(int code)` que use `switch` **expression** para mapear un
    código de evento (`1`, `2`, `3`) a un nombre legible de tu dominio, exhaustivo con `_`
@@ -38,11 +39,17 @@ eventos con datos distintos.
    arme la línea de reporte usando `eventName`
 3. Una función `void printLine(String text)` como **arrow function**, que imprima la línea con
    un prefijo visual
-4. Un `for` que recorra 3 iteraciones, con un `switch` **statement** sobre el índice que
+4. Una función de orden superior `int countCodes(bool Function(int code) matches)` que cuente cuántos de
+   los códigos 1, 2 y 3 cumplen la condición recibida
+5. Un `for` que recorra 3 iteraciones, con un `switch` **statement** sobre el índice que
    seleccione los datos literales de cada evento (código, detalle y, en al menos uno, una nota),
    llamando a `formatEvent` y `printLine`
-5. *(Bonus opcional)* una función-fábrica que retorne un **closure** contador, usada para
+6. *(Bonus opcional)* una función-fábrica que retorne un **closure** contador, usada para
    numerar las líneas del reporte en vez de usar el índice del `for` directamente
+
+> 🧪 `test/` trae los tests ya escritos: fallan al empezar y pasan cuando completas cada paso. Puedes leerlos
+> para saber qué se espera. Escribirás los tuyos en la semana 10. No los modifiques: se evalúa con los
+> originales.
 
 ## 💡 Ejemplos de Adaptación por Dominio
 
@@ -61,20 +68,23 @@ representan en tu dominio:
 ```bash
 cd starter
 dart pub get
-dart run
+dart run bin/main.dart
+dart test
 ```
 
 ## 🐳 Validar con Docker
 
 ```bash
 docker compose run --rm dart dart analyze
+docker compose run --rm dart dart test
 ```
 
 ## 🛠️ Entregables
 
-1. `starter/bin/main.dart` completo, adaptado a tu dominio
-2. Programa ejecutable con `dart run` sin errores ni excepciones
-3. `dart analyze` sin errores
+1. `starter/lib/batch_report.dart` y `starter/bin/main.dart` completos, adaptados a tu dominio, con cada
+   función documentada con `///`
+2. Programa ejecutable con `dart run bin/main.dart` sin errores ni excepciones
+3. `dart analyze` sin errores y `dart test` en verde
 4. README de este proyecto actualizado con una línea describiendo tu dominio
 
 ## 📊 Criterios de Evaluación

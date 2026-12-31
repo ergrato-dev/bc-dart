@@ -54,7 +54,7 @@ existe `dart compile exe` (genera un binario nativo standalone).
 | `dart analyze` | Análisis estático — errores de tipos, imports no usados, lints |
 | `dart doc` | Genera documentación HTML a partir de comentarios `///` |
 | `dart pub get` | Descarga las dependencias declaradas en `pubspec.yaml` |
-| `dart test` | Corre los tests del proyecto (lo usarás desde la semana 9) |
+| `dart test` | Corre los tests del proyecto (los tests dados desde la semana 2; escribirás los tuyos en la semana 10) |
 
 Corre `dart --help` en cualquier momento para ver el resto de subcomandos disponibles.
 
@@ -66,14 +66,14 @@ Con SDK local:
 dart --version
 ```
 
-Con Docker (ver [docs/setup/con-docker.md](../../../../docs/setup/con-docker.md)):
+Con Docker (ver [docs/setup/con-docker.md](../../../docs/setup/con-docker.md)):
 
 ```bash
 docker compose run --rm dart dart --version
 ```
 
 Cualquiera de las dos rutas es válida para completar el bootcamp — elige la que prefieras según
-[docs/setup/README.md](../../../../docs/setup/README.md).
+[docs/setup/README.md](../../../docs/setup/README.md).
 
 ### 5. Estructura mínima de un programa Dart
 
@@ -90,8 +90,8 @@ No hace falta declarar una clase ni un `namespace` — a diferencia de Java o C#
 
 ## ⚠️ Errores Comunes
 
-- Olvidar `void` o el tipo de retorno en `main()` — Dart requiere anotar el tipo de retorno de
-  las funciones top-level, aunque en `main()` casi siempre sea `void` o `Future<void>`
+- Omitir el tipo de retorno de una función: compila, pero Dart asume `dynamic` y pierdes el chequeo de
+  tipos. Escríbelo siempre; en `main()` es `void` o `Future<void>`
 - Confundir `dart run archivo.dart` (ejecuta) con `dart archivo.dart` (también funciona, pero
   `dart run` es la forma recomendada — es más explícita y soporta más flags)
 - No correr `dart analyze` antes de dar un ejercicio por terminado — el analyzer detecta errores

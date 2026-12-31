@@ -46,7 +46,7 @@ void main() {
 ### 3. Closures — funciones que "recuerdan" su entorno
 
 ```dart
-Function makeCounter() {
+int Function() makeCounter() {
   var count = 0;         // variable capturada
   return () {
     count++;              // cada llamada al closure modifica ESTA MISMA variable

@@ -4,6 +4,12 @@ Términos técnicos clave introducidos esta semana, ordenados alfabéticamente.
 
 ## C
 
+**`compareTo`**: método que compara dos valores y devuelve un número negativo, cero o positivo. Lo usa
+`sort` para decidir el orden.
+
+**Copia superficial**: copia que crea una colección nueva con los mismos elementos dentro, no copias de
+ellos.
+
 **Collection-for**: sintaxis que genera elementos de una colección a partir de un bucle `for`
 escrito directamente dentro del literal (`[for (final x in xs) ...]`).
 
@@ -11,6 +17,8 @@ escrito directamente dentro del literal (`[for (final x in xs) ...]`).
 colección (`[if (condicion) valor]`).
 
 ## E
+
+**Elemento null-aware (`?valor`)**: dentro de un literal, agrega el valor solo si no es `null`.
 
 **`entries`**: propiedad de un `Map` que retorna un `Iterable` de pares clave-valor
 (`MapEntry`), útil para recorrer ambos datos en una sola vuelta.
@@ -38,6 +46,8 @@ por posición.
 
 ## P
 
+**`putIfAbsent`**: método de `Map` que devuelve el valor de una clave y, si no existe, lo crea antes.
+
 **Perezoso (lazy)**: propiedad de ciertos métodos de `Iterable` (`map`, `where`) donde la
 operación no se ejecuta hasta que algo consume el resultado (ej. `.toList()`, un `for-in`).
 
@@ -48,14 +58,13 @@ punto de partida — lanza excepción si la colección está vacía.
 
 ## S
 
-**`Set`**: colección que garantiza que cada elemento aparece una sola vez, sin orden
-garantizado.
+**`Set`**: colección que garantiza que cada elemento aparece una sola vez. El literal
+`{}` conserva el orden de inserción, pero no da acceso por índice.
 
 **Spread (`...`)**: operador que expande todos los elementos de una colección existente dentro
 de un nuevo literal.
 
-**Spread nulo (`...?`)**: variante del spread que no agrega elementos (en vez de lanzar
-excepción) cuando la colección de origen es `null`.
+**Spread nulo (`...?`)**: variante del spread que no agrega elementos cuando la colección de origen es `null`.
 
 ## W
 

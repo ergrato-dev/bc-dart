@@ -1,7 +1,7 @@
-/// Ejercicio 01 — Listas, Sets y Maps
-/// Qué: practicar creación, mutación, acceso y recorrido de List, Set y Map.
-/// Para qué: son las estructuras de datos que usarás en casi todo programa Dart.
-/// Impacto: sin esto no puedes modelar colecciones de información del mundo real.
+// Ejercicio 01 — Listas, Sets y Maps
+// Qué: practicar creación, mutación, acceso y recorrido de List, Set y Map.
+// Para qué: son las estructuras de datos que usarás en casi todo programa Dart.
+// Impacto: sin esto no puedes modelar colecciones de información del mundo real.
 
 void main() {
   print('=== Ejercicio 01: Listas, Sets y Maps ===');

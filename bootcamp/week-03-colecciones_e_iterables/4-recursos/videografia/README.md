@@ -1,10 +1,8 @@
 # Videografía — Semana 03: Colecciones e Iterables
 
-- [Dart programming language — canal oficial](https://www.youtube.com/@dart_dev) — charlas del
-  equipo de Dart, incluye contenido sobre `Iterable` y programación funcional en Dart
-- [DartPad](https://dartpad.dev/) — no es un video, pero es el sandbox oficial para probar
-  `List`/`Set`/`Map` y cadenas de `where`/`map`/`fold` sin instalar nada
+Solo se enlazan videos publicados hace menos de un año, con su fecha comprobada. Hoy no hay ninguno para esta
+semana. En su lugar, usa la documentación oficial y prueba los ejemplos en DartPad:
 
-> 📌 Prioriza fuentes oficiales (canal `dart_dev`) sobre tutoriales de terceros — los operadores
-> de colección (`if`/`for`/spread dentro de literales) son relativamente recientes en el
-> lenguaje, y contenido antiguo puede no cubrirlos.
+- [dart.dev — Collections](https://dart.dev/language/collections)
+- [dart.dev — Iterable collections](https://dart.dev/libraries/collections/iterables)
+- [DartPad](https://dartpad.dev/) — editor oficial en el navegador, sin instalación

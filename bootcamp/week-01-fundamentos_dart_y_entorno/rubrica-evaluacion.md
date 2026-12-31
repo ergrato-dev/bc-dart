@@ -19,22 +19,26 @@
 
 ## 🧠 Conocimiento (30%)
 
-Cuestionario teórico sobre los 3 temas de `1-teoria/`:
+Cuestionario teórico sobre los 5 temas de `1-teoria/`:
 
 | Criterio | Puntos |
 |---|---|
-| Diferencia `var`/`final`/`const` y cuándo usar cada uno | 20 |
-| `dynamic` vs `Object`: por qué preferir el segundo cuando el tipo no se conoce de antemano | 15 |
+| Diferencia `var`/`final`/`const` y cuándo usar cada uno | 15 |
+| `dynamic` vs `Object`: por qué preferir el segundo cuando el tipo no se conoce de antemano | 10 |
 | Interpolación de strings: `$variable` vs `${expresión}` | 10 |
-| Null safety: `?`, `?.`, `??`, `??=`, `!` — uso correcto y riesgo de `!` | 35 |
-| `late`: qué garantiza y qué puede fallar en runtime | 20 |
+| Null safety: `?`, `?.`, `??`, `??=`, `!` — uso correcto y riesgo de `!` | 25 |
+| `late`: qué garantiza y qué puede fallar en runtime | 15 |
+| División `/` y `~/`, precisión de `double` y `parse` vs `tryParse` | 15 |
+| Lectura de un diagnóstico: ubicación, gravedad y código | 10 |
 
 ## 💪 Desempeño (40%)
 
 | Ejercicio | Puntos | Criterio |
 |---|---|---|
-| Ejercicio 01 (variables y tipos) | 45 | Los 4 pasos descomentados, `dart run main.dart` imprime las 13 líneas esperadas sin error de `dart analyze` |
-| Ejercicio 02 (null safety) | 55 | Los 4 pasos descomentados, `dart run main.dart` imprime las 9 líneas esperadas (incluyendo el `Capturado: ...` del paso 4), sin ningún error de `dart analyze` |
+| Ejercicio 01 (variables y tipos) | 20 | Los 4 pasos descomentados, `dart run main.dart` imprime las 13 líneas esperadas sin error de `dart analyze` |
+| Ejercicio 02 (null safety) | 30 | Los 4 pasos descomentados, `dart run main.dart` imprime las 9 líneas esperadas (incluyendo el `Capturado: ...` del paso 4), sin ningún error de `dart analyze` |
+| Ejercicio 03 (números, strings y conversiones) | 25 | Todos los pasos completos, imprime las 12 líneas esperadas sin error de `dart analyze` |
+| Ejercicio 04 (leer errores del analizador) | 25 | Todos los pasos completos, imprime las 6 líneas esperadas sin error de `dart analyze` |
 
 ## 📦 Producto (30%)
 
@@ -42,10 +46,11 @@ Proyecto **Ficha de Dominio en Consola**, adaptado al dominio asignado:
 
 | Criterio | Puntos |
 |---|---|
-| Al menos 4 variables con el modificador correcto (`final`/`const`/`var` justificado) | 25 |
-| Al menos 1 variable nullable coherente con el dominio (dato que puede legítimamente faltar) | 20 |
-| Uso correcto de `??` para el valor por defecto de esa variable | 20 |
-| Ficha impresa con interpolación de strings, mínimo 4 líneas de datos | 25 |
+| Al menos 4 variables con el modificador correcto (`final`/`const`/`var` justificado) | 20 |
+| Al menos 1 variable nullable coherente con el dominio (dato que puede legítimamente faltar) | 15 |
+| Uso correcto de `??` para el valor por defecto de esa variable | 15 |
+| Ficha impresa con interpolación de strings, mínimo 6 líneas de datos | 20 |
+| Dato en texto convertido con `tryParse` y usado en un cálculo con `toStringAsFixed` | 20 |
 | `dart analyze` sin errores | 10 |
 
 ### Criterios transversales

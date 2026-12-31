@@ -1,10 +1,8 @@
 # Videografía — Semana 01: Fundamentos de Dart
 
-- [Dart programming language — Google I/O talks](https://www.youtube.com/@dart_dev) — canal
-  oficial del equipo de Dart en YouTube, incluye charlas sobre null safety y el lenguaje
-- [DartPad](https://dartpad.dev/) — no es un video, pero es el sandbox oficial para probar
-  snippets de esta semana sin instalar nada, útil mientras ves cualquier tutorial
+Solo se enlazan videos publicados hace menos de un año, con su fecha comprobada. Hoy no hay ninguno para esta
+semana. En su lugar, usa la documentación oficial y prueba los ejemplos en DartPad:
 
-> 📌 Prioriza fuentes oficiales (canal `dart_dev`) sobre tutoriales de terceros — el lenguaje
-> tuvo cambios importantes (sound null safety en Dart 2.12, patterns/records en Dart 3) y
-> contenido antiguo puede enseñar sintaxis obsoleta.
+- [dart.dev — Get started](https://dart.dev/get-started)
+- [dart.dev — Sound null safety](https://dart.dev/null-safety)
+- [DartPad](https://dartpad.dev/) — editor oficial en el navegador, sin instalación

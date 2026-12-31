@@ -24,6 +24,9 @@ imports no usados, lints).
 
 **`dart run`**: comando que compila (en modo JIT) y ejecuta un programa Dart.
 
+**Diagnóstico**: mensaje del analizador con gravedad, ubicación, descripción y código
+(ej. `invalid_assignment`).
+
 **`dynamic`**: tipo que desactiva la verificación estática de tipos del compilador — se evalúa
 en runtime. Evitar salvo caso justificado; preferir `Object` + `is` cuando sea posible.
 
@@ -81,7 +84,15 @@ constraint y dependencias.
 
 ## S
 
+**Stack trace**: lista de llamadas que llevaron a un error en ejecución, de la más reciente a la más
+antigua.
+
 **`String?`**: ejemplo de tipo nullable — un `String` que también puede ser `null`.
+
+## T
+
+**`tryParse`**: conversión de texto a número que devuelve `null` si el texto no es válido, en vez de
+lanzar una excepción.
 
 ---
 

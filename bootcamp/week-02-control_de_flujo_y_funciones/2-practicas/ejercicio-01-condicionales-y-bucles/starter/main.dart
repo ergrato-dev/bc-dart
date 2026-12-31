@@ -1,7 +1,7 @@
-/// Ejercicio 01 — Condicionales y Bucles
-/// Qué: practicar if/else, switch statement, switch expression y bucles for/while.
-/// Para qué: son la base del control de flujo en cualquier programa Dart.
-/// Impacto: sin esto no puedes expresar ninguna decisión ni repetición en el código.
+// Ejercicio 01 — Condicionales y Bucles
+// Qué: practicar if/else, switch statement, switch expression y bucles for/while.
+// Para qué: son la base del control de flujo en cualquier programa Dart.
+// Impacto: sin esto no puedes expresar ninguna decisión ni repetición en el código.
 
 void main() {
   print('=== Ejercicio 01: Condicionales y Bucles ===');

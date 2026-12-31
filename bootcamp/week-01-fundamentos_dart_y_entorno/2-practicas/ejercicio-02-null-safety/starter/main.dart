@@ -1,7 +1,7 @@
-/// Ejercicio 02 — Null Safety
-/// Qué: practicar ?, ?., ??, ??= y ! con criterio.
-/// Para qué: manejar ausencia de datos sin que el programa crashee.
-/// Impacto: null safety mal usado es la causa #1 de excepciones evitables.
+// Ejercicio 02 — Null Safety
+// Qué: practicar ?, ?., ??, ??= y ! con criterio.
+// Para qué: manejar ausencia de datos sin que el programa crashee.
+// Impacto: null safety mal usado es la causa #1 de excepciones evitables.
 
 void main() {
   print('=== Ejercicio 02: Null Safety ===');

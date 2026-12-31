@@ -20,24 +20,31 @@ semana 4) y usar operadores funcionales para filtrar, transformar y resumir su c
 
 ## 📋 Tu Dominio Asignado
 
-**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp, vía
-`sena/eval-semanal`]
+**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp]
 
 > 📌 Recuerda: tu implementación debe ser coherente con tu dominio.
 > No copies implementaciones de otros aprendices.
 
 ## ✅ Requisitos Funcionales (Adaptables a tu dominio)
 
-1. Un `List<Map<String, String>>` con al menos 4 elementos de tu dominio, cada uno con las
-   claves `name`, `status` (dos valores posibles, ej. `'Disponible'`/`'Agotado'`) y `note`
-   (cadena vacía `''` si no aplica)
-2. Una lista de nombres disponibles construida encadenando `.where` (por `status`) y `.map`
-   (extrae `name`) sobre el catálogo
-3. Un resumen de líneas de texto construido con **collection-for** recorriendo el catálogo, e
-   incluyendo la `note` de cada elemento solo si no está vacía (**collection-if**)
-4. Un catálogo "extendido" que combine tu lista original con al menos un elemento adicional
-   usando el operador **spread** (`...`)
-5. Un conteo total de elementos disponibles calculado con `.where(...).length` o `.fold`
+Los requisitos 1 a 7 son funciones de `lib/catalog.dart`; el 8 va en `bin/main.dart`, que importa ese archivo.
+
+1. `buildCatalog()`: `List<Map<String, String>>` con al menos 4 elementos de tu dominio, cada uno con las
+   claves `name`, `status` (dos valores posibles, ej. `'Disponible'`/`'Agotado'`) y `note` (cadena vacía
+   `''` si no aplica)
+2. `availableNames(catalog)`: nombres disponibles, encadenando `.where` y `.map`
+3. `summaryLines(catalog)`: una línea por elemento con **collection-for**, seguida de otra con la `note` solo
+   si no está vacía (**collection-if**)
+4. `extendCatalog(catalog, extra)`: lista nueva con el elemento adicional, usando **spread** (`...`)
+5. `totalAvailable(catalog)`: conteo de disponibles con `.where(...).length` o `.fold`
+6. `sortedNames(catalog)`: todos los nombres en orden alfabético, sin modificar el catálogo
+7. `groupByStatus(catalog)`: nombres agrupados por `status` en un `Map<String, List<String>>`
+8. Un reporte en consola que muestre el resumen, los nombres disponibles, los grupos y el total del catálogo
+   extendido
+
+> 🧪 `test/` trae los tests ya escritos: fallan al empezar y pasan cuando completas cada paso. Puedes leerlos
+> para saber qué se espera. Escribirás los tuyos en la semana 10. No los modifiques: se evalúa con los
+> originales.
 
 ## 💡 Ejemplos de Adaptación por Dominio
 
@@ -53,20 +60,22 @@ semana 4) y usar operadores funcionales para filtrar, transformar y resumir su c
 ```bash
 cd starter
 dart pub get
-dart run
+dart run bin/main.dart
+dart test
 ```
 
 ## 🐳 Validar con Docker
 
 ```bash
 docker compose run --rm dart dart analyze
+docker compose run --rm dart dart test
 ```
 
 ## 🛠️ Entregables
 
-1. `starter/bin/main.dart` completo, adaptado a tu dominio
-2. Programa ejecutable con `dart run` sin errores ni excepciones
-3. `dart analyze` sin errores
+1. `starter/lib/catalog.dart` y `starter/bin/main.dart` completos, adaptados a tu dominio
+2. Programa ejecutable con `dart run bin/main.dart` sin errores ni excepciones
+3. `dart analyze` sin errores y `dart test` en verde
 4. README de este proyecto actualizado con una línea describiendo tu dominio
 
 ## 📊 Criterios de Evaluación

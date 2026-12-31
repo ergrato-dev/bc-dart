@@ -1,10 +1,8 @@
 # Videografía — Semana 02: Control de Flujo y Funciones
 
-- [Dart programming language — canal oficial](https://www.youtube.com/@dart_dev) — charlas del
-  equipo de Dart, incluye contenido sobre patterns y switch expressions (Dart 3)
-- [DartPad](https://dartpad.dev/) — no es un video, pero es el sandbox oficial para probar
-  funciones, closures y switch expressions sin instalar nada
+Solo se enlazan videos publicados hace menos de un año, con su fecha comprobada. Hoy no hay ninguno para esta
+semana. En su lugar, usa la documentación oficial y prueba los ejemplos en DartPad:
 
-> 📌 Prioriza fuentes oficiales (canal `dart_dev`) sobre tutoriales de terceros — el `switch`
-> expression y los patterns son de Dart 3 (2023 en adelante), y contenido más antiguo puede no
-> cubrirlos o enseñar solo el `switch` statement clásico.
+- [dart.dev — Branches](https://dart.dev/language/branches)
+- [dart.dev — Functions](https://dart.dev/language/functions)
+- [DartPad](https://dartpad.dev/) — editor oficial en el navegador, sin instalación

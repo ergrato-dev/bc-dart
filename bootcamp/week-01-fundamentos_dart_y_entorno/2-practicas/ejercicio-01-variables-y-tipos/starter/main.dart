@@ -1,7 +1,7 @@
-/// Ejercicio 01 — Variables y Tipos
-/// Qué: practicar var/final/const, tipos básicos e interpolación de strings.
-/// Para qué: son la base de cualquier programa Dart, incluyendo Flutter.
-/// Impacto: sin esto no puedes leer ni escribir código Dart idiomático.
+// Ejercicio 01 — Variables y Tipos
+// Qué: practicar var/final/const, tipos básicos e interpolación de strings.
+// Para qué: son la base de cualquier programa Dart, incluyendo Flutter.
+// Impacto: sin esto no puedes leer ni escribir código Dart idiomático.
 
 void main() {
   print('=== Ejercicio 01: Variables y Tipos ===');

@@ -20,8 +20,7 @@ con interpolación de strings.
 
 ## 📋 Tu Dominio Asignado
 
-**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp, vía
-`sena/eval-semanal`]
+**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp]
 
 > 📌 Recuerda: tu implementación debe ser coherente con tu dominio.
 > No copies implementaciones de otros aprendices.
@@ -34,7 +33,11 @@ con interpolación de strings.
 2. Al menos 1 variable de tipo nullable (`?`) que represente un dato que puede legítimamente no
    existir en tu dominio
 3. Uso de `??` para dar un valor por defecto legible a esa variable nullable al imprimirla
-4. Una "ficha" impresa por consola con interpolación de strings, mínimo 4 líneas de datos
+4. Un dato numérico que llega como texto (`final rawCopies = '3';`), convertido con `int.tryParse` o
+   `double.tryParse` y un valor por defecto razonado
+5. Un cálculo con ese dato (ej. multa por 5 días) mostrado con `toStringAsFixed(2)`; si es dinero, guardado
+   en centavos
+6. Una "ficha" impresa por consola con interpolación de strings, mínimo 6 líneas de datos
 
 ## 💡 Ejemplos de Adaptación por Dominio
 
@@ -50,7 +53,7 @@ con interpolación de strings.
 ```bash
 cd starter
 dart pub get
-dart run
+dart run bin/main.dart
 ```
 
 ## 🐳 Validar con Docker
@@ -62,7 +65,7 @@ docker compose run --rm dart dart analyze
 ## 🛠️ Entregables
 
 1. `starter/bin/main.dart` completo, adaptado a tu dominio
-2. Programa ejecutable con `dart run` sin errores ni excepciones
+2. Programa ejecutable con `dart run bin/main.dart` sin errores ni excepciones
 3. `dart analyze` sin errores
 4. README de este proyecto actualizado con una línea describiendo tu dominio
 

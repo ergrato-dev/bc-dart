@@ -1,7 +1,7 @@
-/// Ejercicio 02 — Collection-for/if y Operadores Funcionales
-/// Qué: practicar collection-if, collection-for, spread, where, map y fold.
-/// Para qué: es el estilo idiomático de Dart para construir y procesar colecciones.
-/// Impacto: sin esto seguirías escribiendo bucles imperativos verbosos para todo.
+// Ejercicio 02 — Collection-for/if y Operadores Funcionales
+// Qué: practicar collection-if, collection-for, spread, where, map y fold.
+// Para qué: es el estilo idiomático de Dart para construir y procesar colecciones.
+// Impacto: sin esto seguirías escribiendo bucles imperativos verbosos para todo.
 
 void main() {
   print('=== Ejercicio 02: Collection-for/if y Funcionales ===');

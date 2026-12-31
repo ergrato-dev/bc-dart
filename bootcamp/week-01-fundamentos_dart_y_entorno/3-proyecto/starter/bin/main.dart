@@ -30,9 +30,13 @@ void main() {
   // TODO: usa el operador `??` para dar un valor por defecto legible al
   // imprimir esa variable nullable (ej. 'Sin calificación aún').
 
+  // TODO: declara un número que llega como texto (ej. final rawCopies = '3';)
+  // y conviértelo con int.tryParse o double.tryParse, con un valor por defecto
+  // que puedas justificar. Úsalo en un cálculo y muéstralo con toStringAsFixed(2).
+
   // TODO: imprime una "ficha" formateada de tu elemento usando
   // interpolación de strings ($variable o ${expresión}), con al menos
-  // 4 líneas de salida además del encabezado.
+  // 6 líneas de salida además del encabezado.
 
   print('=== Ficha de Dominio ===');
 }
