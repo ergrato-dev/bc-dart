@@ -19,21 +19,24 @@
 
 ## 🧠 Conocimiento (30%)
 
-Cuestionario teórico sobre los 4 temas de `1-teoria/`:
+Cuestionario teórico sobre los 5 temas de `1-teoria/`:
 
 | Criterio | Puntos |
 |---|---|
-| `extends`/`super` y por qué una clase abstracta no se puede instanciar | 25 |
-| Diferencia entre `extends` (hereda implementación) e `implements` (solo contrato) | 25 |
-| Mixins: para qué sirven, cómo se aplican con `with`, y el orden de composición | 25 |
-| Extension methods vs extension types, y cuándo hay ambigüedad entre dos extensiones | 25 |
+| `extends`/`super` y por qué una clase abstracta no se puede instanciar | 20 |
+| Diferencia entre `extends` (hereda implementación) e `implements` (solo contrato) | 20 |
+| Mixins: para qué sirven, cómo se aplican con `with`, y el orden de composición | 20 |
+| Extension methods vs extension types, y qué queda de un extension type en runtime | 20 |
+| Qué permiten `interface`, `base` y `final` desde otro archivo | 20 |
 
 ## 💪 Desempeño (40%)
 
 | Ejercicio | Puntos | Criterio |
 |---|---|---|
-| Ejercicio 01 (herencia, abstractas e implements) | 45 | Los 4 pasos descomentados, `dart run main.dart` imprime las 6 líneas esperadas sin error de `dart analyze` |
-| Ejercicio 02 (mixins y extension methods) | 55 | Los 4 pasos descomentados, `dart run main.dart` imprime las 5 líneas esperadas (incluyendo la resolución correcta del `status()` compuesto), sin ningún error de `dart analyze` |
+| Ejercicio 01 (herencia, abstractas e implements) | 25 | Los 4 pasos descomentados, `dart run main.dart` imprime las 6 líneas esperadas sin error de `dart analyze` |
+| Ejercicio 02 (mixins y extension methods) | 25 | Los 4 pasos descomentados, `dart run main.dart` imprime las 5 líneas esperadas (incluyendo la resolución correcta del `status()` compuesto), sin ningún error de `dart analyze` |
+| Ejercicio 03 (modificadores de clase) | 25 | Todos los pasos completos, imprime las 8 líneas esperadas sin error de `dart analyze` |
+| Ejercicio 04 (extension types) | 25 | Todos los pasos completos, imprime las 8 líneas esperadas sin error de `dart analyze` |
 
 ## 📦 Producto (30%)
 
@@ -41,11 +44,12 @@ Proyecto **Catálogo Polimórfico**, adaptado al dominio asignado:
 
 | Criterio | Puntos |
 |---|---|
-| `CatalogItem` abstracta con `describe()` abstracto y getter `summary` correctos | 20 |
-| `StandardItem` y `SpecialItem` extienden correctamente, `SpecialItem` aplica el mixin `Trackable` | 25 |
-| Polimorfismo: el `for` sobre `List<CatalogItem>` imprime el `summary` real de cada subclase | 15 |
-| `CatalogListX` (`totalStock`, `lowStock`) implementada con `.fold`/`.where` | 25 |
-| `dart analyze` sin errores | 15 |
+| `summary` y `describe`: cada variante responde por el tipo base | 15 |
+| `toCsv` en la clase base y ampliado con `super` en `SpecialItem` | 15 |
+| Mixin `Trackable` con registro propio de cada objeto y de solo lectura | 15 |
+| `CatalogListX`: `totalStock`, `lowStock` y `specials` | 20 |
+| Tercera variante propia, coherente con el dominio y con un campo que aparece en `describe` | 20 |
+| `dart analyze` sin errores y `dart test` en verde con los tests originales | 15 |
 
 ### Criterios transversales
 

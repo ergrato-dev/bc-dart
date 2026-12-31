@@ -29,8 +29,9 @@ class Receipt implements Printable {
 ```
 
 A diferencia de Java/TypeScript (donde `interface` es una palabra clave separada de `class`),
-en Dart **cualquier clase** puede usarse como interfaz con `implements` — no existe una
-declaración `interface` distinta.
+en Dart **cualquier clase** puede usarse como interfaz con `implements`, salvo que un modificador lo
+impida. `interface` existe como modificador de `class` y se explica en el
+[archivo 5](05-modificadores-de-clase.md).
 
 ### 2. `implements` obliga a reimplementar TODO, sin heredar nada
 

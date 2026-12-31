@@ -2,6 +2,11 @@
 
 Términos técnicos clave introducidos esta semana, ordenados alfabéticamente.
 
+## B
+
+**`base`**: modificador que permite heredar de una clase desde otro archivo, pero no implementarla. Sus
+subclases deben ser `base`, `final` o `sealed`.
+
 ## C
 
 **Clase abstracta**: clase declarada con `abstract` que no puede instanciarse directamente —
@@ -18,10 +23,17 @@ sin modificar el tipo original ni crear una subclase.
 **Extension type**: tipo nuevo (Dart 3) que envuelve otro tipo sin costo en tiempo de ejecución —
 existe solo en tiempo de compilación.
 
+## F
+
+**`final class`**: clase que desde otro archivo se puede usar, pero no heredar ni implementar.
+
 ## I
 
+**`interface`**: modificador que permite implementar una clase desde otro archivo, pero no heredar de ella. Con
+`abstract` delante declara un contrato puro.
+
 **Interfaz implícita**: en Dart, toda clase define automáticamente una interfaz que otra clase
-puede adoptar con `implements`, sin necesidad de una declaración `interface` separada.
+puede adoptar con `implements`, sin necesidad de una declaración aparte.
 
 **`implements`**: palabra clave para adoptar el contrato (interfaz implícita) de una o más
 clases, sin heredar su implementación — todo debe reimplementarse.

@@ -74,19 +74,19 @@ función (`Louder('hola').shout()`) en vez de con sintaxis de método.
 ### 4. Extension type (Dart 3) — una envoltura sin costo en runtime
 
 ```dart
-extension type Meters(double value) {
+extension type const Meters(double value) {
   Meters operator +(Meters other) => Meters(value + other.value);
 
-  @override
-  String toString() => '${value}m';
+  String get label => '${value}m';
 }
 
 void main() {
   const distance = Meters(5.5);
-  print(distance); // 5.5m
+  print(distance.label); // 5.5m
+  print(distance); // 5.5: en runtime es un double
 
   // print(distance + 2.0); // ❌ Error: 2.0 no es Meters — el tipo evita mezclar unidades
-  print(distance + const Meters(1.5)); // 7.0m
+  print((distance + const Meters(1.5)).label); // 7.0m
 }
 ```
 
@@ -94,6 +94,13 @@ Un `extension type` crea un tipo **nuevo** en tiempo de compilación (con su pro
 runtime **no existe** como objeto separado — es literalmente el valor envuelto (`double` en este
 caso), sin overhead de memoria. Útil para dar significado a un tipo primitivo (evitar mezclar
 `Meters` con `Seconds`, ambos `double` por dentro) sin pagar el costo de una clase real.
+
+Dos consecuencias de que no exista en runtime:
+
+- No puede redefinir `toString`, `==` ni `hashCode`: no compila. Usa otro nombre, como `label`.
+- `distance is double` es `true`. El tipo protege tu código al compilar, pero no valida datos externos.
+
+Para crear valores con `const`, la declaración lleva `const`: `extension type const Meters(...)`.
 
 ### 5. Extensión vs función independiente — cuándo usar cada una
 

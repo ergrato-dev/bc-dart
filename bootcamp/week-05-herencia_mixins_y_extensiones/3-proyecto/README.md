@@ -1,8 +1,7 @@
 # Proyecto Semana 05 — Catálogo Polimórfico
 
-> Un programa Dart que modela dos variantes de tu dominio con una clase abstracta común
-> (`extends` + polimorfismo), un mixin aplicado solo a la variante especial, y una extensión
-> sobre `List` para resumir el catálogo.
+> Un programa Dart que modela tres variantes de tu dominio con una clase abstracta común, un contrato de
+> exportación, un mixin que registra accesos y una extensión sobre `List` que resume el catálogo.
 
 <!-- uso-ia:inicio -->
 > [!IMPORTANT]
@@ -12,9 +11,9 @@
 
 ## 🎯 Objetivo
 
-Diseñar una jerarquía con una clase abstracta base y dos subclases concretas, aplicar un mixin
-a una de ellas, y agregar una extensión sobre `List<CatalogItem>` que reutilice `where`/`fold`
-de la semana 3.
+Diseñar una jerarquía donde cada mecanismo tiene un motivo: `extends` para lo común, `implements` para el
+contrato, `with` para lo que solo usa una variante y `extension` para operar sobre la lista. La tercera variante
+la diseñas tú.
 
 ## 📋 Tu Dominio Asignado
 
@@ -25,28 +24,44 @@ de la semana 3.
 
 ## ✅ Requisitos Funcionales (Adaptables a tu dominio)
 
-1. Clase abstracta `CatalogItem` en `lib/models/catalog_item.dart` con `id`, `name`, `stock` y
-   un método abstracto `describe()`, más un getter `summary` que combine `name`, `describe()` y
-   `stock`
-2. Subclase `StandardItem` que extiende `CatalogItem` e implementa `describe()`
-3. Subclase `SpecialItem` que extiende `CatalogItem` **y** aplica un `mixin Trackable` (declarado
-   con `on CatalogItem` en el mismo archivo) que agrega un método `logAccess()`
-4. Extensión `CatalogListX` en `lib/extensions/catalog_item_extensions.dart` sobre
-   `List<CatalogItem>`, con:
-   - `totalStock` (getter, usa `.fold`)
-   - `lowStock` (getter, usa `.where` para los elementos con `stock == 0`)
-5. `bin/main.dart` que construya una `List<CatalogItem>` mezclando ambas subclases, imprima cada
-   `summary` (polimorfismo), llame `logAccess()` solo en los `SpecialItem` (con `is`), y use
-   `totalStock`/`lowStock` de la extensión
+Los pasos 1 a 9 están en `lib/`, con su firma y su documentación. El 10 va en `bin/main.dart`.
+
+**`lib/models/catalog_item.dart`**
+
+1. `summary`: combina nombre, `describe()` y existencias. Sirve para cualquier variante (polimorfismo)
+2. `toCsv()`: cumple el contrato `Exportable` y pone entre comillas los nombres con coma
+3. `mixin Trackable`: `logAccess(user)` guarda el acceso y `accessLog` lo entrega en solo lectura
+4. `describe()` en `StandardItem` y en `SpecialItem`
+5. `toCsv()` de `SpecialItem`: amplía la línea de la clase base con `super`
+
+**`lib/extensions/catalog_item_extensions.dart`**
+
+6. `totalStock`, con `fold`
+7. `lowStock(threshold: n)`, con `where`
+8. `specials`, con `whereType`
+
+**`lib/catalog.dart`**
+
+9. `buildCatalog()`: al menos 5 elementos con las dos variantes dadas y **una tercera que declaras tú**, con un
+   campo propio
+
+**`bin/main.dart`**
+
+10. Un reporte con los `summary`, los accesos de los especiales, las existencias, los elementos con pocas
+    existencias y las líneas CSV
+
+> 🧪 `test/` trae los tests ya escritos: fallan al empezar y pasan cuando completas cada paso. Puedes leerlos
+> para saber qué se espera. Escribirás los tuyos en la semana 10. No los modifiques: se evalúa con los
+> originales.
 
 ## 💡 Ejemplos de Adaptación por Dominio
 
-| Dominio             | `StandardItem`      | `SpecialItem` (con `Trackable`)      |
-| --------------------- | --------------------- | --------------------------------------- |
-| 📖 Biblioteca (ej.)   | `Book`                 | `RareEdition` (edición rara, se rastrea) |
-| 💊 Farmacia           | `Medication`           | `ControlledMedication` (medicamento controlado) |
-| 🏋️ Gimnasio           | `RegularPlan`          | `VipPlan` (plan premium, se rastrea el acceso) |
-| 🍽️ Restaurante        | `RegularDish`          | `ChefSpecial` (plato especial del chef) |
+| Dominio             | `StandardItem`   | `SpecialItem` (se rastrea) | Tercera variante (campo propio) |
+| --------------------- | ------------------ | ------------------------------ | --------------------------------- |
+| 📖 Biblioteca (ej.)   | Libro               | Edición rara                   | Revista (número)                  |
+| 💊 Farmacia           | Medicamento         | Medicamento controlado         | Insumo (talla)                    |
+| 🏋️ Gimnasio           | Plan regular        | Plan VIP                       | Clase suelta (duración)           |
+| 🍽️ Restaurante        | Plato regular       | Especial del chef              | Bebida (mililitros)               |
 
 ## 🚀 Cómo ejecutar
 
@@ -54,20 +69,21 @@ de la semana 3.
 cd starter
 dart pub get
 dart run bin/main.dart
+dart test
 ```
 
 ## 🐳 Validar con Docker
 
 ```bash
 docker compose run --rm dart dart analyze
+docker compose run --rm dart dart test
 ```
 
 ## 🛠️ Entregables
 
-1. `starter/lib/models/catalog_item.dart` y `starter/lib/extensions/catalog_item_extensions.dart`
-   completos
-2. `starter/bin/main.dart` ejecutable con `dart run` sin errores ni excepciones
-3. `dart analyze` sin errores
+1. Los tres archivos de `starter/lib/` completos
+2. `starter/bin/main.dart` ejecutable con `dart run bin/main.dart` sin errores ni excepciones
+3. `dart analyze` sin errores y `dart test` en verde
 4. README de este proyecto actualizado con una línea describiendo tu dominio
 
 ## 📊 Criterios de Evaluación

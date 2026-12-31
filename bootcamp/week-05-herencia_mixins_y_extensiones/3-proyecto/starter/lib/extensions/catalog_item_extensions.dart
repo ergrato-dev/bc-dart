@@ -1,18 +1,17 @@
-// ============================================
-// EXTENSION: CatalogListX
-// Operaciones de resumen sobre una lista de CatalogItem
-// ============================================
+import '../models/catalog_item.dart';
 
 // NOTA PARA EL APRENDIZ:
-// Ajusta el import al archivo donde definiste CatalogItem.
-// import '../models/catalog_item.dart';
+// Reemplaza cada UnimplementedError por tu implementación y adapta los datos a tu dominio.
+// No cambies los nombres ni los parámetros: los tests los usan.
 
-// TODO: declara la extensión `CatalogListX` sobre `List<CatalogItem>` con:
-//   - `totalStock` (getter): suma el stock de todos los items, usa `.fold`
-//   - `lowStock` (getter): retorna los items con stock == 0, usa `.where`
-//
-// extension CatalogListX on List<CatalogItem> {
-//   int get totalStock => fold<int>(0, (sum, item) => sum + item.stock);
-//
-//   List<CatalogItem> get lowStock => where((item) => item.stock == 0).toList();
-// }
+/// Operaciones de resumen sobre una lista del catálogo.
+extension CatalogListX on List<CatalogItem> {
+  /// Paso 6. Suma de las existencias, con `fold`.
+  int get totalStock => throw UnimplementedError('Paso 6');
+
+  /// Paso 7. Elementos con existencias menores o iguales a [threshold].
+  List<CatalogItem> lowStock({int threshold = 0}) => throw UnimplementedError('Paso 7');
+
+  /// Paso 8. Solo los elementos especiales, con `whereType`.
+  List<SpecialItem> get specials => throw UnimplementedError('Paso 8');
+}
