@@ -1,29 +1,22 @@
-// ============================================
-// SERVICE: ItemValidator
-// Reglas de negocio de un Item — fallos ESPERADOS, modelados con Result
-// ============================================
+import '../models/item.dart';
+import '../models/result.dart';
 
 // NOTA PARA EL APRENDIZ:
-// Ajusta el import al archivo donde definiste Item y ValidationResult.
-// import '../models/item.dart';
-// import '../models/validation_result.dart';
+// Reemplaza cada UnimplementedError por tu implementación y adapta los datos a tu dominio.
+// No cambies los nombres ni los parámetros: los tests los usan.
 
-// TODO: declara `ItemValidator` con un método `validate(Item item)` que retorne
-// `ValidationResult` — revisa las reglas EN ORDEN y retorna el primer `Invalid`
-// que encuentre, o `Valid()` si todas pasan. Agrega al menos 2 reglas propias
-// de tu dominio (ver tabla de adaptación en el README).
-//
-// class ItemValidator {
-//   ValidationResult validate(Item item) {
-//     if (item.name.trim().isEmpty) {
-//       return const Invalid('El nombre no puede estar vacío');
-//     }
-//
-//     // TODO: agrega tu segunda regla de negocio aquí, ej.:
-//     // if (item.quantity > 1000) {
-//     //   return const Invalid('La cantidad supera el máximo permitido');
-//     // }
-//
-//     return const Valid();
-//   }
-// }
+/// Reglas de negocio de tu dominio.
+class ItemValidator {
+  const ItemValidator({this.maxQuantity = 1000});
+
+  final int maxQuantity;
+
+  /// Paso 5. Todos los mensajes de error de [item]. Vacía si es válido.
+  ///
+  /// Reglas dadas: `name` no puede quedar vacío ni tener solo espacios, y `quantity` no supera
+  /// [maxQuantity]. Agrega al menos una regla propia de tu dominio, que acepte nombres como 'Alfa'.
+  List<String> errorsIn(Item item) => throw UnimplementedError('Paso 5');
+
+  /// Paso 6. [Ok] con el elemento, o [Err] con todos los mensajes unidos por '; '.
+  Result<Item> validate(Item item) => throw UnimplementedError('Paso 6');
+}

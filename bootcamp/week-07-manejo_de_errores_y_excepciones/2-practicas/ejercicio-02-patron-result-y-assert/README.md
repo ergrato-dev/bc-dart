@@ -20,8 +20,10 @@
 
 ```bash
 cd starter
-dart run main.dart
+dart run --enable-asserts main.dart
 ```
+
+Sin `--enable-asserts`, `dart run` ignora los `assert` del paso 3.
 
 ---
 
@@ -63,7 +65,8 @@ print('Préstamo de ${loan.days} días');
 **Descomenta la sección `PASO 3`** (incluye la clase `BookLoan` al final del archivo).
 
 ✅ **Verifica**: debe imprimir `Préstamo de 7 días` — el `assert(days > 0, ...)` del constructor
-no falla porque `7` es positivo.
+no falla porque `7` es positivo. Cambia `7` por `0` y corre con `--enable-asserts`: ahora falla.
+Córrelo sin esa opción y no avisa. Restáuralo.
 
 ---
 
@@ -85,5 +88,5 @@ print(describeLoan(tryLoan(book)));
 
 ## ✅ Resultado final
 
-Al descomentar los 4 pasos, `dart run main.dart` debe imprimir 7 líneas (encabezado + 6 datos)
+Al descomentar los 4 pasos, `dart run --enable-asserts main.dart` debe imprimir 7 líneas (encabezado + 6 datos)
 sin ningún error de `dart analyze`.

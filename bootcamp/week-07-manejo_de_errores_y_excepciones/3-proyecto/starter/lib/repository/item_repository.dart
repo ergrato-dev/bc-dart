@@ -1,27 +1,15 @@
-// ============================================
-// REPOSITORY: ItemRepository
-// Acceso a la colección de items — findById lanza si no existe
-// ============================================
+import '../errors/item_exceptions.dart';
+import '../models/item.dart';
 
 // NOTA PARA EL APRENDIZ:
-// Ajusta los imports a los archivos donde definiste Item y ItemNotFoundException.
-// import '../models/item.dart';
-// import '../errors/item_not_found_exception.dart';
+// Reemplaza cada UnimplementedError por tu implementación y adapta los datos a tu dominio.
+// No cambies los nombres ni los parámetros: los tests los usan.
 
-// TODO: declara `ItemRepository` con:
-//   - add(Item item): agrega un item a la colección interna
-//   - findById(String id): retorna el Item si existe, o LANZA ItemNotFoundException si no
-//     (esto SÍ es un caso excepcional real — buscar algo que no debería faltar)
-//
-// class ItemRepository {
-//   final List<Item> _items = [];
-//
-//   void add(Item item) => _items.add(item);
-//
-//   Item findById(String id) {
-//     for (final item in _items) {
-//       if (item.id == id) return item;
-//     }
-//     throw ItemNotFoundException(id);
-//   }
-// }
+/// Colección de elementos. Declara tú la estructura privada.
+class ItemRepository {
+  /// Paso 4. Agrega [item].
+  void add(Item item) => throw UnimplementedError('Paso 4');
+
+  /// Paso 4. Devuelve el elemento o lanza [ItemNotFoundException].
+  Item findById(String id) => throw UnimplementedError('Paso 4');
+}

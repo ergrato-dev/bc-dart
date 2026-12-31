@@ -1,8 +1,7 @@
 # Proyecto Semana 07 — Validador con Result y Excepciones Personalizadas
 
-> Un `ItemRepository` que lanza una excepción personalizada para un caso verdaderamente
-> excepcional (buscar un id que no existe), y un `ItemValidator` que modela las reglas de negocio
-> como `Result<Item>` sellado — dos estrategias de error conviviendo en el mismo programa.
+> Un importador que lee líneas de texto, separa las válidas de las que fallan y nunca se detiene por un dato
+> malo. Combina `assert`, excepciones propias y `Result`, cada uno donde corresponde.
 
 <!-- uso-ia:inicio -->
 > [!IMPORTANT]
@@ -12,10 +11,9 @@
 
 ## 🎯 Objetivo
 
-Integrar los cuatro conceptos de la semana: una excepción propia con contexto para un fallo
-excepcional real, `try`/`catch`/`finally` para consumirla, un `assert` que protege una invariante
-interna del modelo, y un `Result<Item>` sellado (consumido con `switch` exhaustivo) para validar
-reglas de negocio que ocurren con frecuencia.
+Aplicar los tres mecanismos de la semana en un mismo programa: `assert` para la invariante interna, excepciones
+con contexto para lo excepcional y `Result` para los fallos esperados. Al terminar puedes explicar por qué cada
+fallo usa el suyo.
 
 ## 📋 Tu Dominio Asignado
 
@@ -26,32 +24,52 @@ reglas de negocio que ocurren con frecuencia.
 
 ## ✅ Requisitos Funcionales (Adaptables a tu dominio)
 
-1. `lib/models/item.dart` — clase `Item` con `id`, `name` y `quantity`, protegida con
-   `assert(quantity >= 0, ...)` en el constructor (invariante interna, no validación de negocio)
-2. `lib/errors/item_not_found_exception.dart` — excepción personalizada
-   (`implements Exception`) con el `id` buscado como campo y `toString()` propio
-3. `lib/models/validation_result.dart` — `sealed class ValidationResult` con dos subtipos:
-   - `Valid` (sin campos, el item cumple todas las reglas)
-   - `Invalid` con un campo `reason` (String) — la primera regla que falló
-4. `lib/repository/item_repository.dart` — con:
-   - `void add(Item item)`
-   - `Item findById(String id)` — **lanza** `ItemNotFoundException` si no existe (caso
-     excepcional real, no una regla de negocio)
-5. `lib/services/item_validator.dart` — `ValidationResult validate(Item item)` con al menos 2
-   reglas de negocio (ej. `name` no vacío, `quantity` dentro de un rango razonable)
-6. `bin/main.dart` que:
-   - use `try`/`on ItemNotFoundException`/`finally` al buscar un id existente y uno inexistente
-   - valide al menos 2 items (uno válido, uno inválido) con `validate(...)`, consumiendo el
-     `ValidationResult` con un `switch` **exhaustivo** (sin `_`)
+Los pasos 1 a 9 están en `lib/`, con su firma y su documentación. El 10 va en `bin/main.dart`.
+
+**`lib/models/`**
+
+1. `Item`: `assert` que protege `quantity >= 0` (invariante interna, no validación de datos externos)
+2. `Result.then(next)`: encadena otro paso, o conserva el primer error
+
+**`lib/errors/item_exceptions.dart`**
+
+3. `toString()` de `ItemNotFoundException` y de `ItemFormatException`, con el dato que falló
+
+**`lib/repository/item_repository.dart`**
+
+4. `add(item)` y `findById(id)`, que **lanza** `ItemNotFoundException` si el id no existe
+
+**`lib/services/item_validator.dart`**
+
+5. `errorsIn(item)`: todos los errores de negocio, con las dos reglas dadas y al menos **una propia**
+6. `validate(item)`: `Ok` con el elemento o `Err` con todos los mensajes
+
+**`lib/services/item_parser.dart`**
+
+7. `parseLine(line)`: traduce los fallos a `ItemFormatException`, con su causa y su stack trace
+8. `tryParseLine(line)`: convierte la excepción en `Err`
+9. `importLines(lines)`: encadena los pasos con `then` y separa elementos y errores con un `switch` **exhaustivo**
+
+**`bin/main.dart`**
+
+10. Un reporte que importe al menos 5 líneas (una con formato inválido y otra que incumpla una regla), muestre
+    los errores y busque un id que existe y otro que no con `try`/`on`/`finally`
+
+> 🧪 `test/` trae los tests ya escritos: fallan al empezar y pasan cuando completas cada paso. Puedes leerlos
+> para saber qué se espera. Escribirás los tuyos en la semana 10. No los modifiques: se evalúa con los
+> originales.
 
 ## 💡 Ejemplos de Adaptación por Dominio
 
-| Dominio              | `Item` (ej. `Book`)  | Regla de negocio 1        | Regla de negocio 2                |
-| ---------------------- | ---------------------- | --------------------------- | ------------------------------------ |
-| 📖 Biblioteca (ej.)    | `Book`                  | `title` no vacío             | `quantity` (copias) no negativo       |
-| 💊 Farmacia            | `Medication`            | `name` no vacío              | `quantity` (stock) máximo permitido   |
-| 🏋️ Gimnasio            | `Member`                 | `name` no vacío              | `quantity` (sesiones) dentro de rango |
-| 🍽️ Restaurante         | `Dish`                   | `name` no vacío              | `quantity` (porciones) razonable      |
+| Dominio             | Línea de ejemplo        | `maxQuantity`           | Regla propia (ejemplo)              |
+| --------------------- | ------------------------- | --------------------------- | ------------------------------------- |
+| 📖 Biblioteca (ej.)   | `B1;Dune;3`             | copias por título           | título de máximo 80 caracteres        |
+| 💊 Farmacia           | `M1;Ibuprofeno;40`      | unidades por estante        | el id empieza por `M`               |
+| 🏋️ Gimnasio           | `S1;Ana;12`             | sesiones por mes            | sesiones en múltiplos de 4            |
+| 🍽️ Restaurante        | `P1;Ajiaco;8`           | porciones por turno         | nombre sin números                    |
+
+Los tests validan elementos llamados `Alfa` con id `X1` a `X3` y cantidades de 1 a 10. Si tu regla propia los
+rechaza, ajústala o hazla configurable en el constructor, como `maxQuantity`.
 
 ## 🚀 Cómo ejecutar
 
@@ -59,23 +77,22 @@ reglas de negocio que ocurren con frecuencia.
 cd starter
 dart pub get
 dart run bin/main.dart
+dart test
 ```
 
 ## 🐳 Validar con Docker
 
 ```bash
 docker compose run --rm dart dart analyze
+docker compose run --rm dart dart test
 ```
 
 ## 🛠️ Entregables
 
-1. `starter/lib/models/item.dart`, `starter/lib/errors/item_not_found_exception.dart` y
-   `starter/lib/models/validation_result.dart` completos
-2. `starter/lib/repository/item_repository.dart` y `starter/lib/services/item_validator.dart`
-   completos
-3. `starter/bin/main.dart` ejecutable con `dart run` sin errores ni excepciones sin manejar
-4. `dart analyze` sin errores
-5. README de este proyecto actualizado con una línea describiendo tu dominio
+1. Los archivos de `starter/lib/` completos
+2. `starter/bin/main.dart` ejecutable con `dart run bin/main.dart` sin errores ni excepciones sin manejar
+3. `dart analyze` sin errores y `dart test` en verde
+4. README de este proyecto actualizado con una línea describiendo tu dominio
 
 ## 📊 Criterios de Evaluación
 

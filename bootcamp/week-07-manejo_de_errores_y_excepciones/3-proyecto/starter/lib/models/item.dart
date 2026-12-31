@@ -1,29 +1,15 @@
-// ============================================
-// MODEL: Item
-// Entidad principal del dominio, con invariante interna protegida por assert
-// ============================================
-
 // NOTA PARA EL APRENDIZ:
-// Adapta el nombre de la clase y sus atributos a tu dominio asignado.
-// Ejemplos:
-// - Biblioteca: Book (id, name=title, quantity=copies)
-// - Farmacia: Medication (id, name, quantity=stock)
-// - Gimnasio: Member (id, name, quantity=sessions)
+// Reemplaza cada UnimplementedError por tu implementación y adapta los datos a tu dominio.
+// No cambies los nombres ni los parámetros: los tests los usan.
 
-// TODO: declara `Item` con:
-//   - id (final String)
-//   - name (final String)
-//   - quantity (mutable int)
-//   - un assert en el constructor: quantity >= 0 (invariante interna, NO validación de negocio)
-//
-// class Item {
-//   Item({
-//     required this.id,
-//     required this.name,
-//     required this.quantity,
-//   }) : assert(quantity >= 0, 'quantity no puede ser negativo');
-//
-//   final String id;
-//   final String name;
-//   int quantity;
-// }
+/// Elemento de tu dominio.
+class Item {
+  /// Paso 1. Agrega un `assert` que exija `quantity >= 0`: es una invariante interna.
+  ///
+  /// La validación de datos externos va en `item_parser.dart`, porque el `assert` puede estar apagado.
+  const Item({required this.id, required this.name, required this.quantity});
+
+  final String id;
+  final String name;
+  final int quantity;
+}
