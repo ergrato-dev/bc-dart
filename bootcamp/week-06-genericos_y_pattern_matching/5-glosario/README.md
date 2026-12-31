@@ -11,6 +11,9 @@ miembros declarados en el bound.
 **Destructuring** — extraer los valores de un record, lista, mapa u objeto directamente en una
 declaración de variable o en un patrón (`final (title, copies) = ...`).
 
+**Dot shorthand** — atajo `.miembro` que omite el nombre del tipo cuando el contexto ya lo indica (Dart 3.10).
+Sirve para valores de `enum`, miembros estáticos y constructores.
+
 **Exhaustividad** — garantía que el analyzer verifica en un `switch` expression: que todos los
 valores posibles del tipo evaluado tengan una rama que los cubra. Es total cuando el tipo es
 `sealed` o `enum`.
@@ -27,6 +30,10 @@ sigue evaluando los siguientes.
 
 **Parámetro de tipo** — marcador de posición (`T`, `K`, `V`) en una clase o función genérica, que
 se reemplaza por un tipo concreto al instanciarla o invocarla.
+
+**Patrón de mapa** — patrón que exige ciertas claves con su tipo (`{'title': String title}`) e ignora las demás.
+
+**Patrón relacional** — patrón que compara con `<`, `<=`, `>` o `>=` dentro de un `case`.
 
 **Pattern matching** — mecanismo del lenguaje para comparar la **forma** de un valor (su tipo,
 sus campos, el número de elementos) contra uno o más patrones, y desestructurarlo si coincide.

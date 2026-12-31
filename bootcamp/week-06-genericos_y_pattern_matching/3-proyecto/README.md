@@ -1,8 +1,7 @@
 # Proyecto Semana 06 — Repositorio Genérico con Resultados Sellados
 
-> Un `Repository<T>` genérico y acotado (bounded generics), que busca por id devolviendo un
-> `OperationResult<T>` sellado, consumido con `switch` exhaustivo — y un resumen del catálogo
-> devuelto como `record`.
+> Un `Repository<T>` que sirve para cualquier tipo con `id`, operaciones que devuelven un resultado sellado en
+> lugar de `null`, y datos de entrada validados con patrones.
 
 <!-- uso-ia:inicio -->
 > [!IMPORTANT]
@@ -12,10 +11,8 @@
 
 ## 🎯 Objetivo
 
-Integrar los cuatro conceptos de la semana en un solo flujo: una clase genérica acotada
-(`Repository<T extends Identifiable>`), un resultado modelado con `sealed class`
-(`OperationResult<T>`), pattern matching exhaustivo para consumirlo, y un `record` con campos
-nombrados para el resumen del catálogo.
+Integrar la semana en un solo flujo: un patrón de mapa convierte datos sin tipo en objetos, una clase genérica
+acotada los guarda, una jerarquía `sealed` informa qué pasó y un record resume el catálogo.
 
 ## 📋 Tu Dominio Asignado
 
@@ -26,32 +23,41 @@ nombrados para el resumen del catálogo.
 
 ## ✅ Requisitos Funcionales (Adaptables a tu dominio)
 
-1. `lib/models/identifiable.dart` — clase abstracta `Identifiable` con un getter `id`
-2. `lib/models/item.dart` — clase `Item` que implementa `Identifiable`, con `id`, `name` y
-   `quantity` (agrega mínimo 1 atributo propio de tu dominio)
-3. `lib/models/operation_result.dart` — `sealed class OperationResult<T>` con dos subtipos:
-   - `Found<T>` con un campo `item` de tipo `T`
-   - `NotFound<T>` con un campo `id` de tipo `String`
-4. `lib/repository/item_repository.dart` — `Repository<T extends Identifiable>` con:
-   - `void add(T item)`
-   - `OperationResult<T> findResult(String id)` — retorna `Found`/`NotFound` según corresponda
-   - `({int total, int lowStock}) stats(bool Function(T) isLow)` — record con campos nombrados,
-     usa `.fold`/`.where` (semana 3) sobre los items acumulados
-5. `bin/main.dart` que:
-   - cree un `Repository<Item>` con al menos 3 items de tu dominio
-   - llame `findResult` con un id existente y uno inexistente, consumiendo el
-     `OperationResult<Item>` con un `switch` **exhaustivo** (sin `_`)
-   - obtenga el `record` de `stats(...)` y lo desestructure con el shorthand `:campo`
-     (`final (:total, :lowStock) = ...`)
+Los pasos 1 a 7 están en `lib/`, con su firma y su documentación. El 8 va en `bin/main.dart`.
+
+**`lib/models/item.dart`**
+
+1. `Item.tryParse(raw)`: valida un `Map<String, Object?>` con un **patrón de mapa** y una guarda `when`
+2. `level`: clasifica la cantidad con **patrones relacionales** y dot shorthands
+
+**`lib/models/operation_result.dart`**
+
+3. `describeResult(result, label)`: un `switch` **exhaustivo** (sin `_`) sobre los tres casos
+
+**`lib/repository/item_repository.dart`**
+
+4. `add(item)`: devuelve `Success`, o `Duplicate` si el id ya existe
+5. `findResult(id)`: devuelve `Success` o `NotFound`
+6. `stats(isLow)`: **record** con campos nombrados `total` y `low`
+7. `groupBy(keyOf)`: **método genérico** que agrupa por cualquier clave
+
+**`bin/main.dart`**
+
+8. Un reporte que convierta al menos 4 mapas (uno inválido), intente un id repetido, busque un id que existe y
+   otro que no, desestructure `stats` con `:campo` y recorra un `groupBy`
+
+> 🧪 `test/` trae los tests ya escritos: fallan al empezar y pasan cuando completas cada paso. Puedes leerlos
+> para saber qué se espera. Escribirás los tuyos en la semana 10. No los modifiques: se evalúa con los
+> originales.
 
 ## 💡 Ejemplos de Adaptación por Dominio
 
-| Dominio              | `Item` (ej. `Book`)        | Campo propio adicional          | `isLow` (para `stats`)       |
-| ---------------------- | --------------------------- | -------------------------------- | ------------------------------ |
-| 📖 Biblioteca (ej.)    | `Book`                       | `author`                          | `quantity == 0` (sin copias)    |
-| 💊 Farmacia            | `Medication`                 | `expiresAt`                       | `quantity < 5` (stock bajo)     |
-| 🏋️ Gimnasio            | `Member`                      | `plan`                            | `quantity == 0` (sin sesiones)  |
-| 🍽️ Restaurante         | `Dish`                        | `category`                        | `quantity < 3` (pocas raciones) |
+| Dominio             | `Item` representa | `category`            | `quantity`              |
+| --------------------- | ------------------ | ------------------------ | --------------------------- |
+| 📖 Biblioteca (ej.)   | Libro               | género                   | copias disponibles          |
+| 💊 Farmacia           | Medicamento         | tipo de fórmula          | unidades en inventario      |
+| 🏋️ Gimnasio           | Miembro             | plan                     | sesiones restantes          |
+| 🍽️ Restaurante        | Platillo            | entrada, fuerte, postre  | porciones de hoy            |
 
 ## 🚀 Cómo ejecutar
 
@@ -59,22 +65,22 @@ nombrados para el resumen del catálogo.
 cd starter
 dart pub get
 dart run bin/main.dart
+dart test
 ```
 
 ## 🐳 Validar con Docker
 
 ```bash
 docker compose run --rm dart dart analyze
+docker compose run --rm dart dart test
 ```
 
 ## 🛠️ Entregables
 
-1. `starter/lib/models/identifiable.dart`, `starter/lib/models/item.dart` y
-   `starter/lib/models/operation_result.dart` completos
-2. `starter/lib/repository/item_repository.dart` completo
-3. `starter/bin/main.dart` ejecutable con `dart run` sin errores ni excepciones
-4. `dart analyze` sin errores
-5. README de este proyecto actualizado con una línea describiendo tu dominio
+1. Los archivos de `starter/lib/` completos
+2. `starter/bin/main.dart` ejecutable con `dart run bin/main.dart` sin errores ni excepciones
+3. `dart analyze` sin errores y `dart test` en verde
+4. README de este proyecto actualizado con una línea describiendo tu dominio
 
 ## 📊 Criterios de Evaluación
 

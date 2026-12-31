@@ -1,23 +1,35 @@
-// ============================================
-// MODEL: OperationResult<T> (jerarquía sellada)
-// Resultado de una búsqueda en el Repository<T>
-// ============================================
+// NOTA PARA EL APRENDIZ:
+// Reemplaza cada UnimplementedError por tu implementación y adapta los datos a tu dominio.
+// No cambies los nombres ni los parámetros: los tests los usan.
 
-// TODO: declara `OperationResult<T>` como SEALED CLASS, con dos subtipos
-// declarados en este MISMO archivo (requisito de `sealed`):
-//   - Found<T>: contiene el item encontrado (campo `item` de tipo T)
-//   - NotFound<T>: contiene el id buscado que no existe (campo `id` de tipo String)
-//
-// sealed class OperationResult<T> {
-//   const OperationResult();
-// }
-//
-// class Found<T> extends OperationResult<T> {
-//   const Found(this.item);
-//   final T item;
-// }
-//
-// class NotFound<T> extends OperationResult<T> {
-//   const NotFound(this.id);
-//   final String id;
-// }
+/// Resultado de una operación del repositorio.
+sealed class OperationResult<T> {
+  const OperationResult();
+}
+
+/// La operación terminó bien y entrega [item].
+class Success<T> extends OperationResult<T> {
+  const Success(this.item);
+
+  final T item;
+}
+
+/// No hay ningún elemento con ese [id].
+class NotFound<T> extends OperationResult<T> {
+  const NotFound(this.id);
+
+  final String id;
+}
+
+/// Ya existía un elemento con ese [id].
+class Duplicate<T> extends OperationResult<T> {
+  const Duplicate(this.id);
+
+  final String id;
+}
+
+/// Paso 3. Mensaje para mostrar en consola, distinto para cada caso.
+///
+/// Usa un `switch` exhaustivo, sin `_`. Si hay elemento, muéstralo con [label]. Si no, muestra el id.
+String describeResult<T>(OperationResult<T> result, String Function(T item) label) =>
+    throw UnimplementedError('Paso 3');

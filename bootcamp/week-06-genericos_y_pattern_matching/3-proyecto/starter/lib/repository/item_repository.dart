@@ -1,34 +1,21 @@
-// ============================================
-// REPOSITORY: Repository<T>
-// Acceso genérico y acotado a una colección de items
-// ============================================
+import '../models/identifiable.dart';
+import '../models/operation_result.dart';
 
 // NOTA PARA EL APRENDIZ:
-// Ajusta los imports a los archivos donde definiste Identifiable y OperationResult.
-// import '../models/identifiable.dart';
-// import '../models/operation_result.dart';
+// Reemplaza cada UnimplementedError por tu implementación y adapta los datos a tu dominio.
+// No cambies los nombres ni los parámetros: los tests los usan.
 
-// TODO: declara `Repository<T extends Identifiable>` con:
-//   - `add(T item)`: agrega un item a la colección interna
-//   - `findResult(String id)`: retorna OperationResult<T> — Found si existe, NotFound si no
-//   - `stats(bool Function(T) isLow)`: retorna un record con nombre ({int total, int lowStock})
-//     usando `.fold` para el total y `.where` para contar los items "bajos" (semana 3)
-//
-// class Repository<T extends Identifiable> {
-//   final List<T> _items = [];
-//
-//   void add(T item) => _items.add(item);
-//
-//   OperationResult<T> findResult(String id) {
-//     for (final item in _items) {
-//       if (item.id == id) return Found<T>(item);
-//     }
-//     return NotFound<T>(id);
-//   }
-//
-//   ({int total, int lowStock}) stats(bool Function(T) isLow) {
-//     final total = _items.length;
-//     final lowStock = _items.where(isLow).length;
-//     return (total: total, lowStock: lowStock);
-//   }
-// }
+/// Colección de elementos con id único. Declara tú la estructura privada.
+class Repository<T extends Identifiable> {
+  /// Paso 4. Agrega [item] y devuelve [Success], o [Duplicate] si el id ya existe.
+  OperationResult<T> add(T item) => throw UnimplementedError('Paso 4');
+
+  /// Paso 5. Devuelve [Success] con el elemento, o [NotFound].
+  OperationResult<T> findResult(String id) => throw UnimplementedError('Paso 5');
+
+  /// Paso 6. Record con la cantidad de elementos y cuántos cumplen [isLow].
+  ({int total, int low}) stats(bool Function(T item) isLow) => throw UnimplementedError('Paso 6');
+
+  /// Paso 7. Agrupa los elementos por la clave que calcula [keyOf], en orden de llegada.
+  Map<K, List<T>> groupBy<K>(K Function(T item) keyOf) => throw UnimplementedError('Paso 7');
+}
