@@ -16,15 +16,15 @@
 | Semana | Tema | Dedicación | Estado |
 |:--:|---|---|:--:|
 | [03](week-03-colecciones_e_iterables/README.md) | [Colecciones e Iterables](week-03-colecciones_e_iterables/README.md) | 10 h | ✅ |
-| [04](week-04-poo_clases_y_constructores/README.md) | [POO: Clases y Constructores](week-04-poo_clases_y_constructores/README.md) | 6 h, en ampliación a 10 h | ✅ |
-| [05](week-05-herencia_mixins_y_extensiones/README.md) | [Herencia, Mixins y Extensiones](week-05-herencia_mixins_y_extensiones/README.md) | 6 h, en ampliación a 10 h | ✅ |
-| [06](week-06-genericos_y_pattern_matching/README.md) | [Genéricos y Pattern Matching](week-06-genericos_y_pattern_matching/README.md) | 6 h, en ampliación a 10 h | ✅ |
+| [04](week-04-poo_clases_y_constructores/README.md) | [POO: Clases y Constructores](week-04-poo_clases_y_constructores/README.md) | 10 h | ✅ |
+| [05](week-05-herencia_mixins_y_extensiones/README.md) | [Herencia, Mixins y Extensiones](week-05-herencia_mixins_y_extensiones/README.md) | 10 h | ✅ |
+| [06](week-06-genericos_y_pattern_matching/README.md) | [Genéricos y Pattern Matching](week-06-genericos_y_pattern_matching/README.md) | 10 h | ✅ |
 
 ### Fase 3 — Manejo de Errores y Asincronía (S07-09, 30 h)
 
 | Semana | Tema | Dedicación | Estado |
 |:--:|---|---|:--:|
-| [07](week-07-manejo_de_errores_y_excepciones/README.md) | [Manejo de Errores y Excepciones](week-07-manejo_de_errores_y_excepciones/README.md) | 6 h, en ampliación a 10 h | ✅ |
+| [07](week-07-manejo_de_errores_y_excepciones/README.md) | [Manejo de Errores y Excepciones](week-07-manejo_de_errores_y_excepciones/README.md) | 10 h | ✅ |
 | 08 | Asincronía: Futures y async/await | 10 h | ⬜ |
 | 09 | Streams e Isolates | 10 h | ⬜ |
 

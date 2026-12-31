@@ -15,7 +15,7 @@
 
 ---
 
-> 🚧 **En construcción: 7 de 12 semanas publicadas.** Hoy están disponibles las semanas 01 a 07. Las 01 a 03 ya tienen 10 horas de contenido; las 04 a 07 conservan 6 horas mientras se amplían. El resto está pendiente y su temario puede cambiar. Estado de cada semana en el [índice](bootcamp/README.md).
+> 🚧 **En construcción: 7 de 12 semanas publicadas.** Hoy están disponibles las semanas 01 a 07. Cada una tiene 10 horas de contenido. El resto está pendiente y su temario puede cambiar. Estado de cada semana en el [índice](bootcamp/README.md).
 
 ## 📋 Descripción
 

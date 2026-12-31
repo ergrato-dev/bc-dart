@@ -15,7 +15,7 @@
 
 ---
 
-> 🚧 **Under construction: 7 of 12 weeks published.** Weeks 01 to 07 are available today. Weeks 01 to 03 already hold 10 hours of content; weeks 04 to 07 stay at 6 hours while they are expanded. The rest are pending and their syllabus may change. See the [week index](bootcamp/README.md) (in Spanish).
+> 🚧 **Under construction: 7 of 12 weeks published.** Weeks 01 to 07 are available today. Each one holds 10 hours of content. The rest are pending and their syllabus may change. See the [week index](bootcamp/README.md) (in Spanish).
 
 ## 📋 Description
 

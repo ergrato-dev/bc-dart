@@ -19,18 +19,16 @@
 | 01 | `week-01-fundamentos_dart_y_entorno` | Fundamentos de Dart y Entorno | SDK/tooling (`dart run/format/analyze/doc`), `var/final/const`, tipos, números y conversiones, lectura de diagnósticos, null safety (`?`,`??`,`??=`,`!`,`late`) |
 | 02 | `week-02-control_de_flujo_y_funciones` | Control de Flujo y Funciones | if/switch (statement + expression), loops, funciones (posicionales/nombrados/opcionales), closures, arrow functions, bibliotecas e `import`, documentación `///` |
 | 03 | `week-03-colecciones_e_iterables` | Colecciones e Iterables | `List/Set/Map`, collection-if/for, spread, elementos null-aware, funcionales (`map/where/fold/reduce`), ordenamiento, agrupación y datos anidados |
-| 04 | `week-04-poo_clases_y_constructores` | POO: Clases y Constructores | Clases, constructores (nombrados/const/factory), getters/setters, miembros estáticos |
-| 05 | `week-05-herencia_mixins_y_extensiones` | Herencia, Mixins y Extensiones | Herencia, clases abstractas, `implements`, mixins, extension methods/types |
-| 06 | `week-06-genericos_y_pattern_matching` | Genéricos y Pattern Matching | Genéricos, records, pattern matching (`switch` + destructuring), sealed classes |
-| 07 | `week-07-manejo_de_errores_y_excepciones` | Manejo de Errores y Excepciones | try/catch/finally, excepciones custom, patrón Result/Either, `assert` |
+| 04 | `week-04-poo_clases_y_constructores` | POO: Clases y Constructores | Clases, constructores (nombrados/const/factory), getters/setters, miembros estáticos, igualdad (`==`/`hashCode`), `copyWith`, enums con miembros |
+| 05 | `week-05-herencia_mixins_y_extensiones` | Herencia, Mixins y Extensiones | Herencia, clases abstractas, `implements`, mixins, extension methods/types, modificadores de clase (`interface`/`base`/`final`) |
+| 06 | `week-06-genericos_y_pattern_matching` | Genéricos y Pattern Matching | Genéricos, records, pattern matching (`switch` + destructuring, mapas y bucles), sealed classes, dot shorthands |
+| 07 | `week-07-manejo_de_errores_y_excepciones` | Manejo de Errores y Excepciones | try/catch/finally, excepciones custom, traducción con causa y stack trace, patrón Result y su composición, `assert` |
 | 08 | `week-08-asincronia_futures_y_async_await` | Asincronía: Futures y async/await | `Future`, `async`/`await`, event loop, errores asíncronos, `Future.wait`, timeout |
 | 09 | `week-09-streams_e_isolates` | Streams e Isolates | `Stream`, `async*`, `StreamController`, broadcast, cancelación, `Isolate.run` |
 | 10 | `week-10-paquetes_y_testing` | Paquetes y Testing | pub, lockfile, auditoría de dependencias, `test`, `mocktail`, tests asíncronos, cobertura |
 | 11 | `week-11-json_archivos_y_cli` | JSON, Archivos y CLI | JSON validado, `dart:io`, saneo de rutas, `args`, códigos de salida, `dart compile exe` |
 | 12 | `week-12-proyecto_final_arquitectura_y_puente_a_flutter` | Proyecto Final: Arquitectura y Puente a Flutter | Capstone (solo `3-proyecto/`+`5-glosario/`): domain/data/state, repository pattern, inyección por constructor, notificador puro |
 
-> Las semanas 04 a 07 están publicadas con 6 h y se están ampliando a 10 h. Ver [el índice](../bootcamp/README.md).
->
 > Semana 12 no introduce teoría ni ejercicios nuevos: consolida un paquete Dart puro
 > (`domain/` + `data/` + `state/` + tests) directamente reutilizable como capa de negocio bajo
 > `bc-flutter/week-10-clean_architecture_y_bloc` — sin ningún import de Flutter.
