@@ -42,7 +42,7 @@ autocontenida de 16h a Dart — este bootcamp no la reemplaza ni depende de ella
 profundo (genéricos, records/pattern matching, sealed classes, isolates, testing, packaging) de
 lo que esas 16h introductorias cubren, y ambos repos son completables de forma independiente.
 
-Calibrado contra los bootcamps hermanos del catálogo: `bc-flutter` (19 semanas / 304h, framework
+Calibrado contra los bootcamps hermanos del catálogo: `bc-flutter` (21 semanas / 336h, framework
 móvil completo, Dart ocupa solo 1 semana dentro de él) y `bc-fastapi` (16 semanas / 96h,
 framework backend completo). Las 10 h semanales dan espacio a practicar el lenguaje a fondo, sin capa de
 framework.
